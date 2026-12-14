@@ -364,14 +364,14 @@ function open(html) { body.innerHTML = html; modal.hidden = false; $('#modalClos
 function shut() { modal.hidden = true; body.innerHTML = ''; const m = $('#mail'); if (m) m.classList.remove('opened'); }
 $('#modalClose').onclick = () => { tone(400,.2); shut(); };
 addEventListener('keydown', e => { if (e.key === 'Escape') shut(); });
-// To add the sixth photo: put it at photos/6.jpg and set its src below to 'photos/6.jpg'.
+// The six album photos and their captions.
 const album = [
   { src: 'photos/1.jpg', caption: 'That quiet, graceful look. You never have to try.' },
   { src: 'photos/2.jpg', caption: 'Soft days suit you. I wish you many more of them.' },
   { src: 'photos/3.jpg', caption: 'Little moments like this are the ones worth keeping.' },
   { src: 'photos/4.jpg', caption: 'Lost in your own world, and it looks lovely from here.' },
   { src: 'photos/5.jpg', caption: 'This smile. Please never let anything dim it.' },
-  { src: '',             caption: 'Saved for the memory we have not made yet.' }
+  { src: 'photos/6.jpg', caption: 'That little smile says it all. Stay this happy, always.' }
 ];
 let slot = 0;
 function gallery() {
