@@ -8,88 +8,98 @@ const rnd = (a = 1, b = 0) => { seed = (seed * 16807) % 2147483647; return b + (
 const many = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
 
 /* ---------- THE GIRL: one rig, one palette, every scene ---------- */
-const INK = '#241c3d';
-const boot = x => `<path d="M${x-15} -46 L${x+15} -46 L${x+17} -10 Q${x+22} 4 ${x+6} 4 L${x-14} 4 Q${x-20} -4 ${x-15} -14Z" fill="#5a3f66" stroke="${INK}" stroke-width="2"/><path d="M${x-17} -52 Q${x} -60 ${x+17} -52 L${x+16} -40 Q${x} -46 ${x-16} -40Z" fill="#fbf7ff"/>`;
-const leg = (x, cls) => `<g class="o ${cls}"><path d="M${x-12} -135 L${x+12} -135 L${x+10} -40 L${x-10} -40Z" fill="#2d2850"/>${boot(x)}</g>`;
-const arm = s => `<path d="M${s*34} -266 Q${s*60} -264 ${s*66} -238 L${s*80} -146 Q${s*70} -136 ${s*56} -143 L${s*40} -225Z" fill="url(#coatS)" stroke="${INK}" stroke-width="2.5"/>
-<path d="M${s*56} -150 Q${s*68} -155 ${s*81} -151 L${s*82} -141 Q${s*69} -135 ${s*55} -140Z" fill="#fbf7ff"/>
-<path d="M${s*60} -141 Q${s*57} -124 ${s*65} -115 Q${s*70} -110 ${s*73} -119 L${s*75} -111 Q${s*81} -109 ${s*81} -122 L${s*79} -142Z" fill="#ffe0d1" stroke="#b98079" stroke-width="1.2"/>`;
-const coat = `<path d="M-40 -274 Q0 -284 40 -274 Q56 -250 46 -205 Q52 -150 78 -88 Q40 -72 0 -76 Q-40 -72 -78 -88 Q-52 -150 -46 -205 Q-56 -250 -40 -274Z" fill="url(#coatG)" stroke="${INK}" stroke-width="2.5"/>
-<path d="M46 -205 Q52 -150 78 -88 Q55 -80 34 -78 Q44 -140 28 -200Z" fill="#8d78c4" opacity=".55"/>
-<path d="M-78 -88 Q-40 -72 0 -76 Q40 -72 78 -88 L81 -80 Q40 -63 0 -67 Q-40 -63 -81 -80Z" fill="#fbf7ff"/>`;
-const eye = x => { const o = x < 0 ? -1 : 1; return `<g><path d="M${x-14} -343 Q${x} -353 ${x+14} -343 Q${x+15} -322 ${x+6} -316 Q${x} -313 ${x-8} -316 Q${x-15} -324 ${x-14} -343Z" fill="#fff"/>
-<ellipse cx="${x}" cy="-332" rx="11.5" ry="16" fill="url(#iris)" stroke="#1c0c08" stroke-width="1.5"/>
-<ellipse cx="${x}" cy="-334" rx="5" ry="8" fill="#120806"/>
-<path d="M${x-8} -324 Q${x} -315 ${x+8} -324" fill="none" stroke="#f0c38e" stroke-width="3" stroke-linecap="round" opacity=".9"/>
-<ellipse cx="${x-4.5}" cy="-340" rx="4.6" ry="5.6" fill="#fff"/><circle cx="${x+5}" cy="-325" r="2.4" fill="#fff"/><circle cx="${x+6}" cy="-338" r="1.2" fill="#fff"/>
-<path d="M${x-o*15} -343 Q${x-o*3} -357 ${x+o*14} -347 L${x+o*21} -350 L${x+o*16} -341 L${x+o*17} -334 Q${x+o*9} -348 ${x-o*2} -350 Q${x-o*10} -349 ${x-o*15} -343Z" fill="#1c100e" stroke="#1c100e" stroke-width="1.5" stroke-linejoin="round"/>
-<path d="M${x-9} -354 Q${x} -359 ${x+9} -355" fill="none" stroke="#a5687a" stroke-width="1.2"/>
-<path d="M${x+o*4} -314 Q${x+o*11} -316 ${x+o*14} -321" fill="none" stroke="#3a2450" stroke-width="1.6" stroke-linecap="round"/></g>`; };
+const INK = '#2a1c33', SKIN = '#fde3d2', SKINLINE = '#a86f72';
+const HEAD = 'translate(0 -288) scale(.72) translate(0 288)'; // slim, grown-up anime proportions
+const boot = x => `<path d="M${x-11} -84 L${x+11} -84 Q${x+9} -45 ${x+10} -14 Q${x+17} -2 ${x+8} 2 L${x-9} 2 Q${x-14} -4 ${x-10} -16 Q${x-9} -45 ${x-11} -84Z" fill="#5b4068" stroke="${INK}" stroke-width="1.6"/>
+<path d="M${x-13} -90 Q${x} -98 ${x+13} -90 L${x+12} -79 Q${x} -85 ${x-12} -79Z" fill="#fbf7ff" stroke="#b7aecb" stroke-width="1"/><path d="M${x-5} -70 Q${x-4} -40 ${x-5} -18" stroke="#9a78a8" stroke-width="2" fill="none" opacity=".7"/>`;
+const leg = (x, cls) => `<g class="o ${cls}"><path d="M${x-10} -172 L${x+10} -172 L${x+7} -80 L${x-7} -80Z" fill="#3a3158"/>${boot(x)}</g>`;
+const arm = s => `<path d="M${s*28} -270 Q${s*47} -268 ${s*52} -244 Q${s*58} -200 ${s*69} -150 Q${s*61} -142 ${s*52} -148 Q${s*42} -188 ${s*31} -232Z" fill="url(#coatS)" stroke="${INK}" stroke-width="1.8"/>
+<path d="M${s*50} -155 Q${s*60} -160 ${s*71} -155 L${s*71} -145 Q${s*60} -140 ${s*51} -146Z" fill="#fbf7ff" stroke="#b7aecb" stroke-width="1"/>
+<path d="M${s*55} -144 Q${s*53} -130 ${s*58} -120 Q${s*60} -113 ${s*63} -121 L${s*65} -112 Q${s*68} -109 ${s*68} -119 Q${s*72} -112 ${s*72} -123 L${s*68} -144Z" fill="${SKIN}" stroke="${SKINLINE}" stroke-width=".9"/>`;
+const coat = `<path d="M-30 -274 Q0 -283 30 -274 Q42 -254 31 -222 Q25 -204 27 -192 Q44 -160 60 -90 Q30 -76 0 -80 Q-30 -76 -60 -90 Q-44 -160 -27 -192 Q-25 -204 -31 -222 Q-42 -254 -30 -274Z" fill="url(#coatG)" stroke="${INK}" stroke-width="1.8"/>
+<path d="M27 -192 Q44 -160 60 -90 Q46 -84 32 -81 Q34 -140 16 -188Z" fill="#7f69b8" opacity=".45"/>
+<path d="M-12 -188 Q-24 -135 -28 -83 M2 -188 L4 -81" stroke="#8670bd" stroke-width="1.4" fill="none"/>
+<path d="M-60 -90 Q-30 -76 0 -80 Q30 -76 60 -90 L62 -80 Q30 -66 0 -70 Q-30 -66 -62 -80Z" fill="#fbf7ff" stroke="#b7aecb" stroke-width="1"/>`;
+const belt = `<path d="M-28 -198 Q0 -190 28 -198 L29 -187 Q0 -179 -29 -187Z" fill="#76609f" stroke="${INK}" stroke-width="1"/>`;
+const eye = x => { const o = x < 0 ? -1 : 1; return `<g><path d="M${x-13} -336 Q${x-2} -348 ${x+13} -339 Q${x+11} -321 ${x+1} -318 Q${x-10} -320 ${x-13} -336Z" fill="#fff"/>
+<ellipse cx="${x}" cy="-331.5" rx="9" ry="11.8" fill="url(#iris)"/><ellipse cx="${x}" cy="-333" rx="4" ry="5.8" fill="#160a08"/>
+<path d="M${x-6} -325 Q${x} -319.5 ${x+6} -325" fill="none" stroke="#f3c895" stroke-width="2" stroke-linecap="round"/>
+<ellipse cx="${x-3.6}" cy="-337" rx="3.2" ry="3.8" fill="#fff"/><circle cx="${x+4}" cy="-326" r="1.6" fill="#fff"/>
+<path d="M${x-o*13} -336 Q${x-o*3} -350 ${x+o*13} -341 L${x+o*19} -343 L${x+o*13} -336 Q${x+o*3} -345 ${x-o*4} -343 Q${x-o*9} -341 ${x-o*13} -336Z" fill="#231312" stroke="#231312" stroke-width="1.2" stroke-linejoin="round"/>
+<path d="M${x-9} -348 Q${x} -354 ${x+10} -348" fill="none" stroke="#b47c78" stroke-width="1"/><path d="M${x-o*4} -318 Q${x+o*5} -317 ${x+o*10} -323" fill="none" stroke="#6d4248" stroke-width="1" stroke-linecap="round"/></g>`; };
+const earring = x => `<g fill="#f7f8ff" stroke="#c9cde6" stroke-width="1"><path d="M${x} -320 v12" fill="none"/><circle cx="${x}" cy="-320" r="2.5"/><path d="M${x} -309 q6 8 0 13 q-6 -5 0 -13Z"/></g>`;
+const flower = (x, y) => `<g transform="translate(${x} ${y})" fill="#fff" stroke="#c3bdd6" stroke-width=".8">${[0,72,144,216,288].map(a=>`<ellipse cy="-7" rx="4.5" ry="7" transform="rotate(${a})"/>`).join('')}<circle r="3.2" fill="#ffd58a"/></g>`;
+const strands = (d, c = '#8a5c48', w = 1.3, op = .75) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" opacity="${op}"/>`;
+const scarfKnot = `<path d="M-23 -292 Q0 -277 23 -292 Q33 -279 24 -267 Q0 -252 -24 -267 Q-33 -279 -23 -292Z" fill="#fbfbff" stroke="#9995bd" stroke-width="1.4"/>
+<path d="M-22 -275 Q0 -262 23 -277 M-18 -285 Q0 -274 18 -286" fill="none" stroke="#cfceee" stroke-width="1.8"/>`;
 
 function girlFront(cls) {
   return `<g class="girl ${cls}"><g class="o bob">
-  <g class="o hair"><path d="M-48 -385 Q-94 -340 -78 -270 Q-72 -215 -106 -150 Q-72 -165 -68 -188 Q-72 -140 -96 -108 Q-40 -130 -36 -200 L40 -200 Q46 -135 104 -112 Q76 -150 76 -185 Q88 -160 114 -156 Q70 -220 80 -280 Q92 -345 48 -385 Q0 -415 -48 -385Z" fill="url(#hairG)"/></g>
-  ${leg(-20,'legA')}${leg(20,'legB')}
-  <g class="o breathe">
-   <g class="o armL">${arm(-1)}</g>${coat}
-   <path d="M0 -270 L0 -76" stroke="${INK}" stroke-width="2" opacity=".6"/>
-   <g fill="#ffd58a" stroke="${INK}">${[-232,-200,-168].map(y=>`<circle cx="11" cy="${y}" r="5"/>`).join('')}</g>
-   <path d="M-46 -195 Q0 -182 46 -195 L47 -182 Q0 -169 -47 -182Z" fill="#7d67b5"/>
-   <g class="o head">
-    <path d="M-11 -305 L11 -305 L13 -272 L-13 -272Z" fill="#f0c4b6"/>
-    <path d="M-46 -356 Q-47 -399 0 -401 Q47 -399 46 -356 Q47 -332 39 -317 Q27 -299 6 -286 Q0 -282 -6 -286 Q-27 -299 -39 -317 Q-47 -332 -46 -356Z" fill="#fbdcc6" stroke="#8c5b6b" stroke-width="1.3"/>
-    <g class="o eyes">${eye(-22)}${eye(22)}</g>
-    <path d="M0 -313 l1.5 3" fill="none" stroke="#c4857c" stroke-width="1.8" stroke-linecap="round"/>
-    <ellipse cx="-28" cy="-309" rx="9" ry="4.5" fill="#ff8fab" opacity=".42"/><ellipse cx="28" cy="-309" rx="9" ry="4.5" fill="#ff8fab" opacity=".42"/>
-    <g class="blush2" stroke="#e8718f" stroke-width="1.2"><path d="M-35 -307 l3 -5 M-29 -307 l3 -5 M26 -307 l3 -5 M32 -307 l3 -5"/></g>
-    <path class="mouth-soft" d="M-5 -299 Q0 -295.5 5 -299" fill="none" stroke="#bb5560" stroke-width="3" stroke-linecap="round"/>
-    <path class="mouth-smile" d="M-8 -302 Q0 -299 8 -302 Q5 -290 0 -290 Q-5 -290 -8 -302Z" fill="#cc5f6d" stroke="#8c3450" stroke-width="1.4"/>
-    <path d="M-37 -360 Q-24 -370 -9 -362 M9 -362 Q24 -370 37 -360" fill="none" stroke="#2c1a17" stroke-width="3" stroke-linecap="round"/>
+  <g transform="translate(0 -36)"><g transform="${HEAD}"><g class="o hair"><path d="M-48 -385 C-82 -350 -66 -300 -74 -260 C-82 -215 -62 -190 -92 -140 C-68 -146 -58 -158 -56 -172 C-56 -140 -66 -112 -82 -92 C-40 -108 -30 -150 -30 -200 L30 -200 C30 -140 46 -108 88 -96 C68 -122 58 -148 62 -176 C72 -152 86 -142 100 -142 C66 -186 84 -222 74 -264 C66 -304 84 -350 48 -385 C24 -418 -24 -418 -48 -385Z" fill="url(#hairG)"/>
+   ${strands('M-60 -300 C-68 -240 -50 -190 -78 -146 M-48 -250 C-44 -190 -52 -140 -70 -106 M60 -300 C70 -240 52 -190 90 -144 M46 -250 C46 -180 56 -130 78 -103')}</g></g></g>
+  ${leg(-13,'legA')}${leg(13,'legB')}
+  <g transform="translate(0 -36)"><g class="o breathe">
+   <g class="o armL">${arm(-1)}</g>${coat}${belt}
+   <path d="M-3 -189 q-14 -6 -12 3 q2 7 12 1 q10 6 12 -1 q2 -9 -12 -3 M-4 -185 l-6 20 M1 -185 l7 19" fill="none" stroke="#76609f" stroke-width="3" stroke-linecap="round"/>
+   <g fill="#ffd58a" stroke="${INK}" stroke-width=".8">${[-244,-222].map(y=>`<circle cx="-9" cy="${y}" r="3.2"/><circle cx="9" cy="${y}" r="3.2"/>`).join('')}</g>
+   <g transform="${HEAD}"><g class="o head">
+    <path d="M-10 -306 L10 -306 Q10 -286 14 -272 L-14 -272 Q-10 -286 -10 -306Z" fill="#f2c6b4"/>
+    <path d="M-43 -360 C-43 -398 43 -398 43 -360 C43 -336 39 -320 26 -305 C15 -294 7 -286 0 -285 C-7 -286 -15 -294 -26 -305 C-39 -320 -43 -336 -43 -360Z" fill="${SKIN}" stroke="${SKINLINE}" stroke-width="1"/>
+    <g class="o eyes">${eye(-20)}${eye(20)}</g>
+    <path d="M-34 -354 Q-22 -362 -8 -356 M8 -356 Q22 -362 34 -354" fill="none" stroke="#3a211d" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M1.5 -320 Q3.5 -313 0 -311.5" fill="none" stroke="#c48478" stroke-width="1.3" stroke-linecap="round"/><circle cx="-1" cy="-316" r="1.2" fill="#fff" opacity=".8"/>
+    <ellipse cx="-27" cy="-313" rx="10" ry="4.5" fill="#ff8fa3" opacity=".3"/><ellipse cx="27" cy="-313" rx="10" ry="4.5" fill="#ff8fa3" opacity=".3"/>
+    <g class="blush2" stroke="#e8718f" stroke-width="1"><path d="M-32 -311 l3 -5 M-26 -311 l3 -5 M23 -311 l3 -5 M29 -311 l3 -5"/></g>
+    <g class="mouth-soft"><path d="M-7 -300 Q-3 -303 0 -301 Q3 -303 7 -300 Q0 -298.5 -7 -300Z" fill="#c4606c"/><path d="M-7 -300 Q0 -299 7 -300 Q4 -294.5 0 -294.5 Q-4 -294.5 -7 -300Z" fill="#e5858d"/><path d="M-2 -296.5 h4" stroke="#fff" stroke-width="1" opacity=".7"/></g>
+    <g class="mouth-smile"><path d="M-10 -302 Q0 -298.5 10 -302 Q6 -291 0 -291 Q-6 -291 -10 -302Z" fill="#b85464" stroke="#d9737f" stroke-width="1.8" stroke-linejoin="round"/><path d="M-7 -300 Q0 -297.5 7 -300" stroke="#fff" stroke-width="2" fill="none"/></g>
     <g class="o hair2" fill="url(#hairG)">
-     <path d="M-52 -340 C-62 -400 -36 -421 0 -421 C38 -421 62 -400 52 -340 C48 -372 26 -386 -4 -402 C-28 -390 -46 -374 -52 -340Z"/>
-     <path d="M-4 -406 C-42 -410 -60 -382 -55 -340 C-52 -300 -64 -260 -74 -212 C-52 -232 -42 -262 -42 -296 C-44 -330 -44 -352 -34 -366 C-24 -380 -10 -386 -4 -402Z"/>
-     <path d="M-4 -406 C38 -412 60 -382 55 -340 C52 -300 68 -268 58 -228 C52 -198 66 -176 78 -166 C46 -168 32 -198 37 -234 C42 -262 39 -282 43 -308 C45 -340 40 -354 30 -368 C18 -382 2 -388 -4 -402Z"/>
+     <path d="M-50 -340 C-60 -400 -36 -419 0 -419 C38 -419 60 -400 50 -340 C45 -370 24 -382 -6 -400 C-28 -386 -44 -372 -50 -340Z"/>
+     <path d="M-6 -404 C-42 -408 -57 -382 -53 -340 C-50 -300 -60 -262 -72 -214 C-52 -232 -42 -262 -41 -296 C-43 -328 -43 -350 -34 -365 C-24 -379 -12 -387 -6 -400Z"/>
+     <path d="M-6 -404 C36 -412 58 -382 53 -340 C50 -300 66 -268 56 -228 C50 -198 64 -176 78 -166 C46 -168 32 -198 36 -234 C41 -262 38 -282 42 -308 C44 -340 39 -354 28 -368 C16 -382 0 -388 -6 -400Z"/>
+     <path d="M-8 -402 C-22 -380 -24 -356 -40 -340 C-36 -368 -26 -392 -8 -402Z"/>
     </g>
-    <path d="M-4 -419 L-4 -403" stroke="#c99a86" stroke-width="1.6" stroke-linecap="round"/>
-    <path d="M-40 -386 Q-26 -404 -12 -408 M8 -408 Q28 -404 42 -386" fill="none" stroke="#b07f63" stroke-width="4" stroke-linecap="round" opacity=".65"/>
-    <g stroke="#dfe3f5" stroke-width="1.4" fill="#f7f8ff">${[-46,46].map(x=>`<path d="M${x} -322 v14"/><path d="M${x} -309 l3.5 6 l-3.5 6 l-3.5 -6Z M${x} -297 l4 7 l-4 7 l-4 -7Z"/>`).join('')}</g>
-   </g>
-   <g class="o tail"><path d="M16 -272 Q44 -262 58 -220 Q70 -190 98 -178 L84 -160 Q52 -170 42 -208 Q34 -240 8 -256Z" fill="#eef0ff" stroke="#8d89b8" stroke-width="2"/><path d="M98 -178 l10 5 M94 -172 l10 8 M89 -166 l8 10" stroke="#eef0ff" stroke-width="3"/></g>
-   <path d="M-40 -288 Q0 -266 40 -288 Q52 -272 36 -260 Q0 -240 -36 -260 Q-52 -272 -40 -288Z" fill="#fbfbff" stroke="#8d89b8" stroke-width="2"/>
-   <path d="M-34 -270 Q0 -252 34 -272" fill="none" stroke="#c9c8ec" stroke-width="3"/>
+    ${strands('M-10 -408 C-40 -396 -50 -368 -47 -330 C-45 -292 -54 -258 -66 -224 M-2 -408 C32 -402 48 -376 47 -336 C46 -296 58 -268 50 -230 C46 -206 56 -184 68 -172 M-14 -400 C-30 -386 -38 -368 -44 -350')}
+    ${strands('M-38 -386 Q-26 -404 -13 -408 M6 -408 Q28 -404 40 -386', '#c9906c', 4, .6)}
+    ${flower(-45,-366)}${earring(-44)}${earring(44)}
+   </g></g>
+   <g class="o tail"><path d="M10 -272 Q32 -262 42 -222 Q52 -192 76 -180 L62 -165 Q38 -174 29 -208 Q23 -240 4 -258Z" fill="#eef0ff" stroke="#9995bd" stroke-width="1.4"/><path d="M76 -180 l9 5 M72 -175 l8 8 M68 -170 l6 9" stroke="#eef0ff" stroke-width="2.4"/></g>
+   ${scarfKnot}
    <g class="o armswing"><g class="o armR">${arm(1)}</g></g>
-  </g></g></g>`;
+  </g></g></g></g>`;
 }
 
 function girlBack() {
-  return `<g class="girl back walking"><g class="o bob">${leg(-20,'legA')}<g class="o" style="animation-delay:-.65s">${leg(20,'legB')}</g>
-  <g class="o armswing">${arm(-1)}${arm(1)}</g>${coat}
-  <path d="M-46 -195 Q0 -182 46 -195 L47 -182 Q0 -169 -47 -182Z" fill="#7d67b5"/>
-  <path d="M-42 -290 Q0 -270 42 -290 L40 -262 Q0 -246 -40 -262Z" fill="#fbfbff" stroke="#8d89b8" stroke-width="2"/>
-  <g class="o hair"><path d="M-50 -350 Q-62 -415 0 -414 Q62 -415 50 -350 Q44 -295 66 -240 Q80 -195 100 -175 Q66 -178 52 -200 Q62 -150 82 -122 Q40 -130 24 -175 Q18 -135 -8 -108 Q-14 -145 -28 -168 Q-40 -140 -74 -132 Q-52 -175 -54 -210 Q-70 -190 -90 -188 Q-50 -250 -50 -350Z" fill="url(#hairG)"/>
-  <path d="M-30 -398 Q0 -412 30 -398 M-18 -340 Q-22 -250 -34 -185 M16 -330 Q22 -240 42 -165" fill="none" stroke="#a9785c" stroke-width="3" opacity=".5" stroke-linecap="round"/></g></g></g>`;
+  return `<g class="girl back walking"><g class="o bob">${leg(-13,'legA')}<g class="o" style="animation-delay:-.65s">${leg(13,'legB')}</g>
+  <g transform="translate(0 -36)"><g class="o armswing">${arm(-1)}${arm(1)}</g>${coat}${belt}
+  <path d="M-25 -290 Q0 -278 25 -290 L25 -266 Q0 -256 -25 -266Z" fill="#fbfbff" stroke="#9995bd" stroke-width="1.4"/>
+  <g transform="${HEAD}"><g class="o hair"><path d="M-50 -350 C-62 -418 62 -418 50 -350 C44 -300 62 -250 70 -215 C78 -180 92 -165 104 -158 C76 -156 62 -172 54 -190 C62 -140 78 -118 90 -102 C52 -106 32 -138 24 -160 C20 -122 6 -96 -10 -80 C-14 -118 -22 -138 -30 -154 C-40 -128 -58 -112 -82 -110 C-58 -140 -54 -168 -56 -190 C-68 -172 -84 -166 -98 -166 C-52 -220 -54 -290 -50 -350Z" fill="url(#hairG)"/>
+  ${strands('M-24 -390 C-42 -320 -30 -230 -66 -126 M-6 -398 C-14 -300 6 -220 -8 -96 M20 -392 C40 -320 22 -230 76 -114 M34 -360 C50 -290 46 -230 88 -168')}
+  ${strands('M-34 -392 Q0 -412 34 -392', '#c9906c', 5, .55)}${flower(-45,-366)}</g></g></g></g></g>`;
 }
 
 function girlSide() {
   return `<g class="girl side walking"><g class="o bob">
-  <g class="o hair"><path d="M20 -395 Q-60 -420 -62 -340 Q-66 -270 -112 -225 Q-150 -190 -185 -185 Q-135 -165 -105 -180 Q-130 -140 -160 -125 Q-80 -125 -40 -190 Q-15 -240 -5 -300Z" fill="url(#hairG)"/></g>
+  <g transform="translate(0 -36)"><g transform="${HEAD}"><g class="o hair"><path d="M20 -395 C-60 -420 -66 -350 -62 -320 C-60 -270 -90 -230 -130 -190 C-105 -186 -88 -192 -78 -202 C-90 -160 -110 -130 -140 -112 C-80 -108 -44 -160 -28 -215 C-12 -250 -6 -280 -5 -300Z" fill="url(#hairG)"/>${strands('M-30 -380 C-60 -310 -44 -230 -122 -122 M-20 -340 C-20 -260 -60 -200 -96 -130')}</g></g></g>
   <g class="o legB" style="filter:brightness(.7)">${leg(0,'')}</g>${leg(0,'legA')}
-  <path d="M-26 -276 Q10 -286 30 -268 Q42 -230 30 -196 Q42 -140 58 -86 Q10 -70 -68 -84 Q-36 -150 -32 -200 Q-44 -250 -26 -276Z" fill="url(#coatG)" stroke="${INK}" stroke-width="2.5"/>
-  <path d="M-68 -84 Q10 -70 58 -86 L61 -77 Q10 -60 -72 -75Z" fill="#fbf7ff"/>
-  <path d="M-32 -198 Q0 -188 30 -196 L32 -184 Q0 -175 -33 -185Z" fill="#7d67b5"/>
-  <path d="M-8 -305 L14 -305 L14 -272 L-10 -272Z" fill="#f0c4b6"/>
-  <path d="M-30 -370 Q-20 -405 18 -398 Q44 -388 43 -352 Q43 -338 46 -326 L51 -318 L44 -315 Q45 -298 32 -288 Q12 -281 -10 -300 Q-34 -325 -30 -370Z" fill="#fbdcc6" stroke="#8c5b6b" stroke-width="1.3"/>
-  <g class="o eyes"><path d="M21 -348 Q31 -352 39 -345 Q39 -322 30 -317 Q21 -322 21 -348Z" fill="#fff"/><ellipse cx="31" cy="-333" rx="7" ry="14" fill="url(#iris)"/><ellipse cx="32" cy="-335" rx="3" ry="7" fill="#120806"/><ellipse cx="29" cy="-341" rx="3" ry="4.5" fill="#fff"/><circle cx="33" cy="-325" r="1.8" fill="#fff"/><path d="M13 -346 L20 -350 Q30 -359 42 -347 Q30 -351 21 -346 L19 -338Z" fill="#1c100e" stroke="#1c100e" stroke-width="1.5" stroke-linejoin="round"/></g>
-  <ellipse cx="24" cy="-311" rx="9" ry="4.5" fill="#ff8fab" opacity=".42"/>
-  <path d="M36 -299 Q41 -297 45 -301" fill="none" stroke="#a2475f" stroke-width="2" stroke-linecap="round"/>
-  <path d="M22 -362 Q32 -369 42 -360" fill="none" stroke="#2c1a17" stroke-width="3" stroke-linecap="round"/>
-  <g class="o hair2" fill="url(#hairG)"><path d="M46 -350 C52 -420 -4 -424 -30 -408 C-62 -388 -50 -340 -50 -320 C-48 -285 -55 -265 -70 -244 C-30 -255 -16 -292 -14 -325 C-8 -360 8 -378 26 -378 C36 -376 44 -366 46 -350Z"/><path d="M26 -382 C0 -380 -12 -345 -8 -310 C-4 -280 -14 -255 -8 -228 C10 -255 10 -285 9 -312 C8 -345 16 -365 26 -382Z"/></g>
-  <path d="M-30 -394 Q-8 -412 24 -404" fill="none" stroke="#b07f63" stroke-width="4" stroke-linecap="round" opacity=".65"/>
-  <g stroke="#dfe3f5" stroke-width="1.4" fill="#f7f8ff"><path d="M6 -318 v14"/><path d="M6 -305 l3.5 6 l-3.5 6 l-3.5 -6Z M6 -293 l4 7 l-4 7 l-4 -7Z"/></g>
-  <g class="o tail" style="transform-origin:-14px -270px"><path d="M-14 -276 Q-60 -280 -90 -262 Q-120 -245 -150 -255 L-146 -232 Q-110 -222 -84 -242 Q-55 -262 -12 -256Z" fill="#eef0ff" stroke="#8d89b8" stroke-width="2"/></g>
-  <path d="M-30 -288 Q5 -270 30 -286 Q40 -268 24 -260 Q0 -248 -26 -262Z" fill="#fbfbff" stroke="#8d89b8" stroke-width="2"/>
-  <g class="o armswing"><path d="M-18 -262 Q12 -272 18 -245 L20 -150 Q6 -140 -8 -148 L-18 -230Z" fill="url(#coatS)" stroke="${INK}" stroke-width="2.5"/><path d="M-9 -154 Q6 -160 21 -154 L21 -144 Q6 -138 -9 -144Z" fill="#fbf7ff"/><ellipse cx="7" cy="-130" rx="10" ry="15" fill="#ffe0d1" stroke="#b98079"/></g>
-  </g></g>`;
+  <g transform="translate(0 -36)">
+  <path d="M-19 -276 Q8 -285 22 -268 Q31 -236 19 -196 Q34 -150 48 -90 Q8 -76 -50 -86 Q-28 -150 -23 -196 Q-33 -246 -19 -276Z" fill="url(#coatG)" stroke="${INK}" stroke-width="1.8"/>
+  <path d="M-50 -86 Q8 -76 48 -90 L51 -80 Q8 -66 -54 -76Z" fill="#fbf7ff" stroke="#b7aecb" stroke-width="1"/>
+  <path d="M-23 -198 Q0 -190 20 -198 L22 -187 Q0 -179 -24 -187Z" fill="#76609f"/>
+  <g transform="${HEAD}"><g class="o head">
+  <path d="M-9 -308 L12 -308 Q11 -288 15 -272 L-11 -272Z" fill="#f2c6b4"/>
+  <path d="M-30 -370 C-22 -404 40 -404 41 -354 Q40 -342 42 -334 Q44 -325 50 -316 Q50 -313 43 -312 Q45 -306 41 -302 Q44 -298 39 -295 Q38 -286 26 -286 Q8 -286 -10 -300 C-32 -325 -30 -370 -30 -370Z" fill="${SKIN}" stroke="${SKINLINE}" stroke-width="1"/>
+  <g class="o eyes"><path d="M23 -340 Q32 -346 39 -339 Q38 -322 31 -319 Q24 -324 23 -340Z" fill="#fff"/><ellipse cx="32" cy="-331" rx="5.5" ry="10.5" fill="url(#iris)"/><ellipse cx="33" cy="-333" rx="2.4" ry="5" fill="#160a08"/><ellipse cx="30.5" cy="-337" rx="2.2" ry="3.2" fill="#fff"/><path d="M16 -340 L22 -342 Q31 -352 41 -340 Q31 -345 23 -340Z" fill="#231312" stroke="#231312" stroke-width="1.6" stroke-linejoin="round"/></g>
+  <path d="M24 -354 Q32 -360 40 -353" fill="none" stroke="#3a211d" stroke-width="2.2" stroke-linecap="round"/>
+  <ellipse cx="24" cy="-313" rx="9" ry="4.5" fill="#ff8fa3" opacity=".3"/>
+  <path d="M34 -298 Q39 -296 42 -301" fill="none" stroke="#c4606c" stroke-width="2.4" stroke-linecap="round"/>
+  <g class="o hair2" fill="url(#hairG)"><path d="M45 -346 C52 -418 -4 -422 -30 -406 C-62 -386 -50 -340 -50 -320 C-48 -285 -55 -265 -70 -244 C-30 -255 -16 -292 -14 -325 C-8 -360 8 -378 26 -376 C36 -374 42 -362 45 -346Z"/><path d="M24 -380 C0 -378 -12 -345 -8 -310 C-4 -280 -14 -255 -8 -228 C9 -255 9 -285 8 -312 C7 -345 14 -364 24 -380Z"/></g>
+  ${strands('M24 -408 C-20 -410 -42 -380 -40 -330 C-38 -295 -48 -270 -62 -252 M14 -376 C-4 -350 2 -300 -6 -240')}${strands('M-30 -394 Q-8 -412 24 -404', '#c9906c', 4, .6)}
+  ${earring(5)}${flower(-12,-372)}
+  </g></g>
+  <g class="o tail" style="transform-origin:-10px -270px"><path d="M-10 -276 Q-46 -280 -70 -262 Q-94 -246 -120 -254 L-116 -234 Q-88 -224 -66 -243 Q-42 -262 -8 -258Z" fill="#eef0ff" stroke="#9995bd" stroke-width="1.4"/></g>
+  <path d="M-21 -290 Q4 -276 21 -288 Q30 -274 18 -266 Q0 -255 -19 -265Z" fill="#fbfbff" stroke="#9995bd" stroke-width="1.4"/>
+  <g class="o armswing"><path d="M-12 -262 Q9 -272 13 -248 L17 -150 Q6 -142 -6 -149 L-13 -232Z" fill="url(#coatS)" stroke="${INK}" stroke-width="1.8"/><path d="M-7 -156 Q6 -161 18 -156 L18 -146 Q6 -141 -7 -146Z" fill="#fbf7ff"/><ellipse cx="6" cy="-133" rx="7" ry="13" fill="${SKIN}" stroke="${SKINLINE}" stroke-width=".9"/></g>
+  </g></g></g>`;
 }
 const at = (x, y, s, inner) => `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="4" rx="105" ry="13" fill="#1b1c55" opacity=".35"/>${inner}</g>`;
 
@@ -338,7 +348,7 @@ function letter() {
 function ending() {
   mode = { snow: 1, magic: 0, fire: 1 };
   shot(layer(4, sky()) + layer(9, hills(690,'#3b3574',110) + town(760,15,'#423a76',.55) + xmas(1100,770,.6) + glow(800,740,520))
-   + layer(18, `<path d="M-100 900 Q300 800 640 760 Q820 730 1000 775 Q1300 850 1800 900 V1000 H-100Z" fill="url(#snow)"/>${at(800,862,.8, `<g id="ender">${girlBack()}</g>`)}`) + layer(26, pine(170,960,1.6) + pine(1450,950,1.4)), 'rise', 18);
+   + layer(18, `<path d="M-100 900 Q300 800 640 760 Q820 730 1000 775 Q1300 850 1800 900 V1000 H-100Z" fill="url(#snow)"/>${at(800,866,.76, `<g id="ender">${girlBack()}</g>`)}`) + layer(26, pine(170,960,1.6) + pine(1450,950,1.4)), 'rise', 18);
   world.querySelector('.girl').classList.remove('walking');
   say('<p>One birthday.<br>One beautiful soul.<br>A million magical memories.</p>');
   after(5500, () => { const e = world.querySelector('#ender'); e.innerHTML = girlFront(''); });
@@ -354,19 +364,27 @@ function open(html) { body.innerHTML = html; modal.hidden = false; $('#modalClos
 function shut() { modal.hidden = true; body.innerHTML = ''; const m = $('#mail'); if (m) m.classList.remove('opened'); }
 $('#modalClose').onclick = () => { tone(400,.2); shut(); };
 addEventListener('keydown', e => { if (e.key === 'Escape') shut(); });
-const photos = Array.from({ length: 5 }, (_, i) => `photos/${i + 1}.jpg`);
+// To add the sixth photo: put it at photos/6.jpg and set its src below to 'photos/6.jpg'.
+const album = [
+  { src: 'photos/1.jpg', caption: 'That quiet, graceful look. You never have to try.' },
+  { src: 'photos/2.jpg', caption: 'Soft days suit you. I wish you many more of them.' },
+  { src: 'photos/3.jpg', caption: 'Little moments like this are the ones worth keeping.' },
+  { src: 'photos/4.jpg', caption: 'Lost in your own world, and it looks lovely from here.' },
+  { src: 'photos/5.jpg', caption: 'This smile. Please never let anything dim it.' },
+  { src: '',             caption: 'Saved for the memory we have not made yet.' }
+];
 let slot = 0;
 function gallery() {
-  open(`<div class="grid">${photos.map((p, i) => `<button type="button" data-i="${i}">${p ? `<img src="${p}" alt="Memory ${i+1}">` : `Memory ${i+1}<br>Add a photo`}</button>`).join('')}</div>`);
-  body.querySelectorAll('[data-i]').forEach(b => b.onclick = () => { slot = +b.dataset.i; photos[slot] ? view(slot) : $('#photoInput').click(); });
+  open(`<h3 class="albumTitle">Our little album</h3><div class="grid">${album.map((p, i) => `<figure><button type="button" data-i="${i}" aria-label="Photo ${i+1}">${p.src ? `<img src="${p.src}" alt="Memory ${i+1} of Prachi">` : '<span>Our next memory<small>Tap to add a photo</small></span>'}</button><figcaption>${p.caption}</figcaption></figure>`).join('')}</div>`);
+  body.querySelectorAll('[data-i]').forEach(b => b.onclick = () => { slot = +b.dataset.i; album[slot].src ? view(slot) : $('#photoInput').click(); });
 }
 function view(i) {
-  open(`<div class="viewer"><img src="${photos[i]}" alt="Memory ${i+1}"><div><button type="button" id="prev">Previous</button><button type="button" id="all">All photos</button><button type="button" id="change">Change photo</button><button type="button" id="next">Next</button></div></div>`);
-  const move = d => { const j = i; view((j + d + photos.length) % photos.length); };
+  open(`<div class="viewer"><img src="${album[i].src}" alt="Memory ${i+1} of Prachi"><p>${album[i].caption}</p><div><button type="button" id="prev">Previous</button><button type="button" id="all">All photos</button><button type="button" id="change">Change photo</button><button type="button" id="next">Next</button></div></div>`);
+  const move = d => { let j = i; do j = (j + d + album.length) % album.length; while (!album[j].src); view(j); };
   $('#prev').onclick = () => move(-1); $('#next').onclick = () => move(1); $('#all').onclick = gallery;
   $('#change').onclick = () => { slot = i; $('#photoInput').click(); };
 }
-$('#photoInput').onchange = e => { const f = e.target.files[0]; if (!f) return; photos[slot] = URL.createObjectURL(f); e.target.value = ''; chime(); view(slot); };
+$('#photoInput').onchange = e => { const f = e.target.files[0]; if (!f) return; album[slot].src = URL.createObjectURL(f); e.target.value = ''; chime(); view(slot); };
 
 /* ---------- navigation ---------- */
 function go(n) {
