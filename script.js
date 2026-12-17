@@ -10,17 +10,19 @@ const many = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
 /* ---------- THE GIRL: one rig, one palette, every scene ---------- */
 const INK = '#2a1c33', SKIN = '#fde3d2', SKINLINE = '#a86f72';
 const HEAD = 'translate(0 -288) scale(.72) translate(0 288)'; // slim, grown-up anime proportions
-const boot = x => `<path d="M${x-11} -84 L${x+11} -84 Q${x+9} -45 ${x+10} -14 Q${x+17} -2 ${x+8} 2 L${x-9} 2 Q${x-14} -4 ${x-10} -16 Q${x-9} -45 ${x-11} -84Z" fill="#5b4068" stroke="${INK}" stroke-width="1.6"/>
-<path d="M${x-13} -90 Q${x} -98 ${x+13} -90 L${x+12} -79 Q${x} -85 ${x-12} -79Z" fill="#fbf7ff" stroke="#b7aecb" stroke-width="1"/><path d="M${x-5} -70 Q${x-4} -40 ${x-5} -18" stroke="#9a78a8" stroke-width="2" fill="none" opacity=".7"/>`;
-const leg = (x, cls) => `<g class="o ${cls}"><path d="M${x-10} -172 L${x+10} -172 L${x+7} -80 L${x-7} -80Z" fill="#3a3158"/>${boot(x)}</g>`;
+const boot = x => `<path d="M${x-11} -84 L${x+11} -84 Q${x+9} -45 ${x+10} -14 Q${x+17} -2 ${x+8} 2 L${x-9} 2 L${x-9} 8 L${x-4} 8 L${x-4} 2 Q${x-14} -4 ${x-10} -16 Q${x-9} -45 ${x-11} -84Z" fill="#1b1618" stroke="${INK}" stroke-width="1.6"/>
+<path d="M${x-13} -90 Q${x} -98 ${x+13} -90 L${x+12} -79 Q${x} -85 ${x-12} -79Z" fill="#2a2326" stroke="#4a4044" stroke-width="1"/><path d="M${x-5} -70 Q${x-4} -40 ${x-5} -18" stroke="#9a78a8" stroke-width="2" fill="none" opacity=".7"/>`;
+const leg = (x, cls) => `<g class="o ${cls}"><path d="M${x-11} -172 L${x+11} -172 L${x+12} -80 L${x-12} -80Z" fill="#141114"/>${boot(x)}</g>`;
 const arm = s => `<path d="M${s*28} -270 Q${s*47} -268 ${s*52} -244 Q${s*58} -200 ${s*69} -150 Q${s*61} -142 ${s*52} -148 Q${s*42} -188 ${s*31} -232Z" fill="url(#coatS)" stroke="${INK}" stroke-width="1.8"/>
-<path d="M${s*50} -155 Q${s*60} -160 ${s*71} -155 L${s*71} -145 Q${s*60} -140 ${s*51} -146Z" fill="#fbf7ff" stroke="#b7aecb" stroke-width="1"/>
+<path d="M${s*50} -155 Q${s*60} -160 ${s*71} -155 L${s*71} -145 Q${s*60} -140 ${s*51} -146Z" fill="#2a2326" stroke="#4a4044" stroke-width="1"/>
 <path d="M${s*55} -144 Q${s*53} -130 ${s*58} -120 Q${s*60} -113 ${s*63} -121 L${s*65} -112 Q${s*68} -109 ${s*68} -119 Q${s*72} -112 ${s*72} -123 L${s*68} -144Z" fill="${SKIN}" stroke="${SKINLINE}" stroke-width=".9"/>`;
-const coat = `<path d="M-30 -274 Q0 -283 30 -274 Q42 -254 31 -222 Q25 -204 27 -192 Q44 -160 60 -90 Q30 -76 0 -80 Q-30 -76 -60 -90 Q-44 -160 -27 -192 Q-25 -204 -31 -222 Q-42 -254 -30 -274Z" fill="url(#coatG)" stroke="${INK}" stroke-width="1.8"/>
-<path d="M27 -192 Q44 -160 60 -90 Q46 -84 32 -81 Q34 -140 16 -188Z" fill="#7f69b8" opacity=".45"/>
-<path d="M-12 -188 Q-24 -135 -28 -83 M2 -188 L4 -81" stroke="#8670bd" stroke-width="1.4" fill="none"/>
-<path d="M-60 -90 Q-30 -76 0 -80 Q30 -76 60 -90 L62 -80 Q30 -66 0 -70 Q-30 -66 -62 -80Z" fill="#fbf7ff" stroke="#b7aecb" stroke-width="1"/>`;
-const belt = `<path d="M-28 -198 Q0 -190 28 -198 L29 -187 Q0 -179 -29 -187Z" fill="#76609f" stroke="${INK}" stroke-width="1"/>`;
+const coat = `<g class="o coatsway"><path d="M-31 -274 Q0 -283 31 -274 Q43 -250 37 -210 Q40 -140 46 -62 Q0 -52 -46 -62 Q-40 -140 -37 -210 Q-43 -250 -31 -274Z" fill="url(#coatG)" stroke="${INK}" stroke-width="1.8"/>
+<path d="M-15 -276 Q0 -268 15 -276 L19 -190 Q0 -184 -19 -190Z" fill="#e6d9c8" stroke="#a89886" stroke-width="1"/>
+<path d="M-15 -190 Q0 -184 15 -190 L17 -74 Q0 -70 -17 -74Z" fill="#14100f"/>
+<path d="M-16 -276 L-26 -236 L-20 -190 M16 -276 L26 -236 L20 -190" fill="none" stroke="#6a5e63" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M-37 -210 Q-40 -140 -46 -62 M37 -210 Q40 -140 46 -62" stroke="#0d0a0c" stroke-width="2" fill="none"/>
+<path d="M-8 -230 q8 4 16 0 M-10 -212 q10 4 20 0" stroke="#c8b9a6" stroke-width="1" fill="none" opacity=".7"/></g>`;
+const belt = `<path d="M26 -276 Q12 -230 -30 -150" stroke="#0c0a0b" stroke-width="3" fill="none"/><path d="M-44 -170 Q-30 -178 -22 -168 L-24 -132 Q-36 -124 -46 -132Z" fill="#0f0c0e" stroke="#4a4044" stroke-width="1.2"/><circle cx="-32" cy="-168" r="2" fill="#c9cde6"/>`;
 const eye = x => { const o = x < 0 ? -1 : 1; return `<g><path d="M${x-13} -336 Q${x-2} -348 ${x+13} -339 Q${x+11} -321 ${x+1} -318 Q${x-10} -320 ${x-13} -336Z" fill="#fff"/>
 <ellipse cx="${x}" cy="-331.5" rx="9" ry="11.8" fill="url(#iris)"/><ellipse cx="${x}" cy="-333" rx="4" ry="5.8" fill="#160a08"/>
 <path d="M${x-6} -325 Q${x} -319.5 ${x+6} -325" fill="none" stroke="#f3c895" stroke-width="2" stroke-linecap="round"/>
@@ -30,8 +32,8 @@ const eye = x => { const o = x < 0 ? -1 : 1; return `<g><path d="M${x-13} -336 Q
 const earring = x => `<g fill="#f7f8ff" stroke="#c9cde6" stroke-width="1"><path d="M${x} -320 v12" fill="none"/><circle cx="${x}" cy="-320" r="2.5"/><path d="M${x} -309 q6 8 0 13 q-6 -5 0 -13Z"/></g>`;
 const flower = (x, y) => `<g transform="translate(${x} ${y})" fill="#fff" stroke="#c3bdd6" stroke-width=".8">${[0,72,144,216,288].map(a=>`<ellipse cy="-7" rx="4.5" ry="7" transform="rotate(${a})"/>`).join('')}<circle r="3.2" fill="#ffd58a"/></g>`;
 const strands = (d, c = '#8a5c48', w = 1.3, op = .75) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" opacity="${op}"/>`;
-const scarfKnot = `<path d="M-23 -292 Q0 -277 23 -292 Q33 -279 24 -267 Q0 -252 -24 -267 Q-33 -279 -23 -292Z" fill="#fbfbff" stroke="#9995bd" stroke-width="1.4"/>
-<path d="M-22 -275 Q0 -262 23 -277 M-18 -285 Q0 -274 18 -286" fill="none" stroke="#cfceee" stroke-width="1.8"/>`;
+const scarfKnot = `<path d="M-23 -292 Q0 -277 23 -292 Q33 -279 24 -267 Q0 -252 -24 -267 Q-33 -279 -23 -292Z" fill="#aaa5a9" stroke="#7d787d" stroke-width="1.4"/>
+<path d="M-22 -275 Q0 -262 23 -277 M-18 -285 Q0 -274 18 -286" fill="none" stroke="#8f8a8f" stroke-width="1.8"/>`;
 
 function girlFront(cls) {
   return `<g class="girl ${cls}"><g class="o bob">
@@ -40,8 +42,6 @@ function girlFront(cls) {
   ${leg(-13,'legA')}${leg(13,'legB')}
   <g transform="translate(0 -36)"><g class="o breathe">
    <g class="o armL">${arm(-1)}</g>${coat}${belt}
-   <path d="M-3 -189 q-14 -6 -12 3 q2 7 12 1 q10 6 12 -1 q2 -9 -12 -3 M-4 -185 l-6 20 M1 -185 l7 19" fill="none" stroke="#76609f" stroke-width="3" stroke-linecap="round"/>
-   <g fill="#ffd58a" stroke="${INK}" stroke-width=".8">${[-244,-222].map(y=>`<circle cx="-9" cy="${y}" r="3.2"/><circle cx="9" cy="${y}" r="3.2"/>`).join('')}</g>
    <g transform="${HEAD}"><g class="o head">
     <path d="M-10 -306 L10 -306 Q10 -286 14 -272 L-14 -272 Q-10 -286 -10 -306Z" fill="#f2c6b4"/>
     <path d="M-43 -360 C-43 -398 43 -398 43 -360 C43 -336 39 -320 26 -305 C15 -294 7 -286 0 -285 C-7 -286 -15 -294 -26 -305 C-39 -320 -43 -336 -43 -360Z" fill="${SKIN}" stroke="${SKINLINE}" stroke-width="1"/>
@@ -60,9 +60,9 @@ function girlFront(cls) {
     </g>
     ${strands('M-10 -408 C-40 -396 -50 -368 -47 -330 C-45 -292 -54 -258 -66 -224 M-2 -408 C32 -402 48 -376 47 -336 C46 -296 58 -268 50 -230 C46 -206 56 -184 68 -172 M-14 -400 C-30 -386 -38 -368 -44 -350')}
     ${strands('M-38 -386 Q-26 -404 -13 -408 M6 -408 Q28 -404 40 -386', '#c9906c', 4, .6)}
-    ${flower(-45,-366)}${earring(-44)}${earring(44)}
+    ${earring(-44)}${earring(44)}
    </g></g>
-   <g class="o tail"><path d="M10 -272 Q32 -262 42 -222 Q52 -192 76 -180 L62 -165 Q38 -174 29 -208 Q23 -240 4 -258Z" fill="#eef0ff" stroke="#9995bd" stroke-width="1.4"/><path d="M76 -180 l9 5 M72 -175 l8 8 M68 -170 l6 9" stroke="#eef0ff" stroke-width="2.4"/></g>
+   <g class="o tail"><path d="M10 -272 Q32 -262 42 -222 Q52 -192 76 -180 L62 -165 Q38 -174 29 -208 Q23 -240 4 -258Z" fill="#b9b4b8" stroke="#7d787d" stroke-width="1.4"/><path d="M76 -180 l9 5 M72 -175 l8 8 M68 -170 l6 9" stroke="#b9b4b8" stroke-width="2.4"/></g>
    ${scarfKnot}
    <g class="o armswing"><g class="o armR">${arm(1)}</g></g>
   </g></g></g></g>`;
@@ -71,10 +71,10 @@ function girlFront(cls) {
 function girlBack() {
   return `<g class="girl back walking"><g class="o bob">${leg(-13,'legA')}<g class="o" style="animation-delay:-.65s">${leg(13,'legB')}</g>
   <g transform="translate(0 -36)"><g class="o armswing">${arm(-1)}${arm(1)}</g>${coat}${belt}
-  <path d="M-25 -290 Q0 -278 25 -290 L25 -266 Q0 -256 -25 -266Z" fill="#fbfbff" stroke="#9995bd" stroke-width="1.4"/>
+  <path d="M-25 -290 Q0 -278 25 -290 L25 -266 Q0 -256 -25 -266Z" fill="#aaa5a9" stroke="#7d787d" stroke-width="1.4"/>
   <g transform="${HEAD}"><g class="o hair"><path d="M-50 -350 C-62 -418 62 -418 50 -350 C44 -300 62 -250 70 -215 C78 -180 92 -165 104 -158 C76 -156 62 -172 54 -190 C62 -140 78 -118 90 -102 C52 -106 32 -138 24 -160 C20 -122 6 -96 -10 -80 C-14 -118 -22 -138 -30 -154 C-40 -128 -58 -112 -82 -110 C-58 -140 -54 -168 -56 -190 C-68 -172 -84 -166 -98 -166 C-52 -220 -54 -290 -50 -350Z" fill="url(#hairG)"/>
   ${strands('M-24 -390 C-42 -320 -30 -230 -66 -126 M-6 -398 C-14 -300 6 -220 -8 -96 M20 -392 C40 -320 22 -230 76 -114 M34 -360 C50 -290 46 -230 88 -168')}
-  ${strands('M-34 -392 Q0 -412 34 -392', '#c9906c', 5, .55)}${flower(-45,-366)}</g></g></g></g></g>`;
+  ${strands('M-34 -392 Q0 -412 34 -392', '#c9906c', 5, .55)}</g></g></g></g></g>`;
 }
 
 function girlSide() {
@@ -82,9 +82,7 @@ function girlSide() {
   <g transform="translate(0 -36)"><g transform="${HEAD}"><g class="o hair"><path d="M20 -395 C-60 -420 -66 -350 -62 -320 C-60 -270 -90 -230 -130 -190 C-105 -186 -88 -192 -78 -202 C-90 -160 -110 -130 -140 -112 C-80 -108 -44 -160 -28 -215 C-12 -250 -6 -280 -5 -300Z" fill="url(#hairG)"/>${strands('M-30 -380 C-60 -310 -44 -230 -122 -122 M-20 -340 C-20 -260 -60 -200 -96 -130')}</g></g></g>
   <g class="o legB" style="filter:brightness(.7)">${leg(0,'')}</g>${leg(0,'legA')}
   <g transform="translate(0 -36)">
-  <path d="M-19 -276 Q8 -285 22 -268 Q31 -236 19 -196 Q34 -150 48 -90 Q8 -76 -50 -86 Q-28 -150 -23 -196 Q-33 -246 -19 -276Z" fill="url(#coatG)" stroke="${INK}" stroke-width="1.8"/>
-  <path d="M-50 -86 Q8 -76 48 -90 L51 -80 Q8 -66 -54 -76Z" fill="#fbf7ff" stroke="#b7aecb" stroke-width="1"/>
-  <path d="M-23 -198 Q0 -190 20 -198 L22 -187 Q0 -179 -24 -187Z" fill="#76609f"/>
+  <path d="M-19 -276 Q8 -285 22 -268 Q30 -236 26 -196 Q30 -130 32 -62 Q-6 -52 -36 -62 Q-30 -130 -25 -196 Q-33 -246 -19 -276Z" fill="url(#coatG)" stroke="${INK}" stroke-width="1.8"/>
   <g transform="${HEAD}"><g class="o head">
   <path d="M-9 -308 L12 -308 Q11 -288 15 -272 L-11 -272Z" fill="#f2c6b4"/>
   <path d="M-30 -370 C-22 -404 40 -404 41 -354 Q40 -342 42 -334 Q44 -325 50 -316 Q50 -313 43 -312 Q45 -306 41 -302 Q44 -298 39 -295 Q38 -286 26 -286 Q8 -286 -10 -300 C-32 -325 -30 -370 -30 -370Z" fill="${SKIN}" stroke="${SKINLINE}" stroke-width="1"/>
@@ -94,21 +92,22 @@ function girlSide() {
   <path d="M34 -298 Q39 -296 42 -301" fill="none" stroke="#c4606c" stroke-width="2.4" stroke-linecap="round"/>
   <g class="o hair2" fill="url(#hairG)"><path d="M45 -346 C52 -418 -4 -422 -30 -406 C-62 -386 -50 -340 -50 -320 C-48 -285 -55 -265 -70 -244 C-30 -255 -16 -292 -14 -325 C-8 -360 8 -378 26 -376 C36 -374 42 -362 45 -346Z"/><path d="M24 -380 C0 -378 -12 -345 -8 -310 C-4 -280 -14 -255 -8 -228 C9 -255 9 -285 8 -312 C7 -345 14 -364 24 -380Z"/></g>
   ${strands('M24 -408 C-20 -410 -42 -380 -40 -330 C-38 -295 -48 -270 -62 -252 M14 -376 C-4 -350 2 -300 -6 -240')}${strands('M-30 -394 Q-8 -412 24 -404', '#c9906c', 4, .6)}
-  ${earring(5)}${flower(-12,-372)}
+  ${earring(5)}
   </g></g>
-  <g class="o tail" style="transform-origin:-10px -270px"><path d="M-10 -276 Q-46 -280 -70 -262 Q-94 -246 -120 -254 L-116 -234 Q-88 -224 -66 -243 Q-42 -262 -8 -258Z" fill="#eef0ff" stroke="#9995bd" stroke-width="1.4"/></g>
-  <path d="M-21 -290 Q4 -276 21 -288 Q30 -274 18 -266 Q0 -255 -19 -265Z" fill="#fbfbff" stroke="#9995bd" stroke-width="1.4"/>
-  <g class="o armswing"><path d="M-12 -262 Q9 -272 13 -248 L17 -150 Q6 -142 -6 -149 L-13 -232Z" fill="url(#coatS)" stroke="${INK}" stroke-width="1.8"/><path d="M-7 -156 Q6 -161 18 -156 L18 -146 Q6 -141 -7 -146Z" fill="#fbf7ff"/><ellipse cx="6" cy="-133" rx="7" ry="13" fill="${SKIN}" stroke="${SKINLINE}" stroke-width=".9"/></g>
+  <g class="o tail" style="transform-origin:-10px -270px"><path d="M-10 -276 Q-46 -280 -70 -262 Q-94 -246 -120 -254 L-116 -234 Q-88 -224 -66 -243 Q-42 -262 -8 -258Z" fill="#b9b4b8" stroke="#7d787d" stroke-width="1.4"/></g>
+  <path d="M-21 -290 Q4 -276 21 -288 Q30 -274 18 -266 Q0 -255 -19 -265Z" fill="#aaa5a9" stroke="#7d787d" stroke-width="1.4"/>
+  <path d="M-10 -276 Q10 -268 22 -240 L20 -196 L-6 -200Z" fill="#e6d9c8" opacity=".9"/><path d="M-24 -170 Q-34 -178 -42 -166 L-44 -130 Q-34 -124 -30 -130Z" fill="#0f0c0e"/><g class="o armswing"><path d="M-12 -262 Q9 -272 13 -248 L17 -150 Q6 -142 -6 -149 L-13 -232Z" fill="url(#coatS)" stroke="${INK}" stroke-width="1.8"/><path d="M-7 -156 Q6 -161 18 -156 L18 -146 Q6 -141 -7 -146Z" fill="#2a2326"/><ellipse cx="6" cy="-133" rx="7" ry="13" fill="${SKIN}" stroke="${SKINLINE}" stroke-width=".9"/></g>
   </g></g></g>`;
 }
+const still = alt => `<div class="walkstill${alt ? ' alt' : ''}"><img src="photos/walk.jpg" alt="Prachi walking through the snowy street"></div>`;
 const at = (x, y, s, inner) => `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="4" rx="105" ry="13" fill="#1b1c55" opacity=".35"/>${inner}</g>`;
 
 /* ---------- backgrounds ---------- */
 const DEFS = `<svg width="0" height="0" style="position:absolute"><defs>
 <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070b2a"/><stop offset=".55" stop-color="#2a2466"/><stop offset=".85" stop-color="#6b4f99"/><stop offset="1" stop-color="#d99ac0"/></linearGradient>
 <linearGradient id="snow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dfe4ff"/><stop offset="1" stop-color="#6a70b4"/></linearGradient>
-<linearGradient id="coatG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d6c6f7"/><stop offset="1" stop-color="#9d86d4"/></linearGradient>
-<linearGradient id="coatS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cbb9f2"/><stop offset="1" stop-color="#a48edb"/></linearGradient>
+<linearGradient id="coatG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a4044"/><stop offset="1" stop-color="#1a1417"/></linearGradient>
+<linearGradient id="coatS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d353a"/><stop offset="1" stop-color="#1a1417"/></linearGradient>
 <linearGradient id="hairG" gradientUnits="userSpaceOnUse" x1="0" y1="-415" x2="0" y2="-110"><stop offset="0" stop-color="#43291f"/><stop offset=".5" stop-color="#1d100e"/><stop offset="1" stop-color="#4a2c22"/></linearGradient>
 <linearGradient id="iris" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c0c08"/><stop offset=".45" stop-color="#4a2415"/><stop offset=".8" stop-color="#8a4f2c"/><stop offset="1" stop-color="#d89a62"/></linearGradient>
 <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1f52"/><stop offset="1" stop-color="#5a3a70"/></linearGradient>
@@ -271,12 +270,12 @@ function girlScene() {
   mode = { snow: 1, magic: 0, fire: 0 };
   const star = `<g class="fall">${glow(940,330,75)}<path d="M940 305 L946 324 L966 330 L946 336 L940 356 L934 336 L914 330 L934 324Z" fill="#fff6d6"/><path d="M955 320 L1100 215" stroke="#ffe2a8" stroke-width="4" opacity=".6" stroke-linecap="round"/></g>`;
   // shot A: she watches the sky
-  shot(street() + layer(22, at(760,870,1.25, girlFront('lookup'))) + streetFront(), 'rise', 8);
+  shot(street(), 'rise', 8); world.firstChild.insertAdjacentHTML('beforeend', still());
   say('<p>A quiet December evening...</p>');
   // shot B: from behind
   after(6500, () => cut(() => { say(''); shot(street() + layer(22, `<g class="walkpath" style="--x0:760px;--y0:900px;--s0:1.3;--x1:750px;--y1:730px;--s1:.55;--wt:8s">${girlBack()}</g>`) + streetFront(), 'follow', 8); }));
   // shot C: side angle
-  after(14000, () => cut(() => { shot(street() + layer(22, `<g class="walkpath" style="--x0:650px;--y0:850px;--s0:1.1;--x1:930px;--y1:850px;--s1:1.1;--wt:8s">${girlSide()}</g>`) + streetFront(), 'push', 9); }));
+  after(14000, () => cut(() => { shot(street() + streetFront(), 'push', 9); world.firstChild.insertAdjacentHTML('beforeend', still(true)); }));
   // shot D: the star
   after(21500, () => cut(() => {
     shot(street() + layer(22, at(800,875,1.3, girlFront('lookup')) + star) + streetFront(), 'push', 14);
