@@ -12,21 +12,25 @@ const many = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
    Front view  = the illustrated Prachi (art/prachi.png), the SAME picture in every scene.
    Back view   = a drawn silhouette with the same hair, black long coat, grey muffler, black trousers and boots. */
 const girlImg = (style = '', cls = '') => `<div class="actor ${cls}" style="${style}"><img src="art/prachi.png" alt="Prachi" draggable="false"><i class="shade"></i></div>`;
-const backSVG = () => `<svg class="gback" viewBox="-120 -455 240 462" aria-hidden="true">
-  <ellipse cx="0" cy="3" rx="72" ry="7" fill="#0b0d33" opacity=".38"/>
-  <g class="lg lgA"><path d="M-29 -110 L-3 -110 L-4 -30 L-27 -30Z" fill="#17131a"/><path d="M-28 -32 L-4 -32 L-3 -4 Q-3 3 -10 3 L-24 3 Q-30 3 -29 -4Z" fill="#0d0a0d" stroke="#3a3238" stroke-width="1.2"/><path d="M-26 1 H-6" stroke="#4a4148" stroke-width="1.5"/></g>
-  <g class="lg lgB"><path d="M3 -110 L29 -110 L27 -30 L4 -30Z" fill="#17131a"/><path d="M4 -32 L28 -32 L29 -4 Q30 3 24 3 L10 3 Q3 3 3 -4Z" fill="#0d0a0d" stroke="#3a3238" stroke-width="1.2"/><path d="M6 1 H26" stroke="#4a4148" stroke-width="1.5"/></g>
-  <g class="torso">
-   <path d="M-46 -318 Q0 -334 46 -318 Q54 -270 50 -226 Q56 -150 60 -92 Q0 -80 -60 -92 Q-56 -150 -50 -226 Q-54 -270 -46 -318Z" fill="url(#coatB)" stroke="#120e10" stroke-width="2"/>
-   <path d="M0 -300 V-86" stroke="#0e0a0c" stroke-width="2.2" opacity=".8"/><path d="M-50 -226 Q-56 -150 -60 -92 M50 -226 Q56 -150 60 -92" stroke="#0e0a0c" stroke-width="1.5" fill="none"/>
-   <path d="M-36 -322 Q-48 -318 -50 -304 Q-40 -292 -26 -298Z M36 -322 Q48 -318 50 -304 Q40 -292 26 -298Z" fill="#b6b1b5" stroke="#7d787d" stroke-width="1.4"/>
-   <path d="M-44 -306 q8 6 16 0 M44 -306 q-8 6 -16 0" stroke="#8f8a8f" stroke-width="1.6" fill="none"/>
-   <g class="arm armA"><path d="M-46 -314 Q-66 -296 -68 -240 Q-70 -200 -66 -166 L-48 -166 Q-48 -220 -42 -276Z" fill="url(#coatB)" stroke="#120e10" stroke-width="1.8"/><path d="M-69 -170 H-47 V-160 H-69Z" fill="#251f23" stroke="#4a4148" stroke-width="1"/><path d="M-66 -160 H-50 Q-48 -140 -52 -132 Q-58 -126 -64 -132 Q-68 -140 -66 -160Z" fill="#fde3d2" stroke="#a86f72" stroke-width="1"/></g>
-   <g class="arm armB"><path d="M46 -314 Q66 -296 68 -240 Q70 -200 66 -166 L48 -166 Q48 -220 42 -276Z" fill="url(#coatB)" stroke="#120e10" stroke-width="1.8"/><path d="M69 -170 H47 V-160 H69Z" fill="#251f23" stroke="#4a4148" stroke-width="1"/><path d="M66 -160 H50 Q48 -140 52 -132 Q58 -126 64 -132 Q68 -140 66 -160Z" fill="#fde3d2" stroke="#a86f72" stroke-width="1"/></g>
-   <g class="hairB"><path d="M-42 -382 C-48 -436 -22 -452 0 -452 C22 -452 48 -436 42 -382 C42 -352 34 -338 32 -322 C44 -290 50 -262 50 -226 C52 -196 46 -176 50 -146 C42 -158 36 -150 28 -164 C22 -150 12 -160 4 -146 C-4 -162 -14 -150 -22 -164 C-30 -150 -40 -158 -50 -146 C-46 -176 -52 -196 -50 -226 C-50 -262 -44 -290 -32 -322 C-34 -338 -42 -352 -42 -382Z" fill="url(#hairB)" stroke="#1b0f0b" stroke-width="1.6"/>
-    <path d="M-20 -440 C-32 -390 -26 -330 -36 -262 C-40 -222 -34 -190 -38 -160 M2 -448 C-4 -390 6 -320 -2 -250 C-6 -210 0 -180 -2 -152 M24 -438 C34 -390 28 -330 38 -262 C42 -222 36 -190 40 -160" fill="none" stroke="#8a5c48" stroke-width="2" opacity=".5" stroke-linecap="round"/>
-    <path d="M-30 -430 Q0 -458 30 -430" fill="none" stroke="#c9906c" stroke-width="5" opacity=".45" stroke-linecap="round"/></g>
-  </g></svg>`;
+const backSVG = () => `<svg class="gback" viewBox="-70 -466 140 472" aria-hidden="true">
+  <defs><linearGradient id="cB" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1d181c"/><stop offset=".35" stop-color="#3b3338"/><stop offset=".65" stop-color="#2a2428"/><stop offset="1" stop-color="#141013"/></linearGradient>
+  <linearGradient id="hB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a2f23"/><stop offset=".35" stop-color="#2d1a14"/><stop offset=".8" stop-color="#3f271c"/><stop offset="1" stop-color="#5a3a2a"/></linearGradient></defs>
+  <ellipse cx="0" cy="3" rx="46" ry="5" fill="#0b0d33" opacity=".4"/>
+  <path d="M-26 -144 L-3 -144 L-5 -28 L-22 -28Z M3 -144 L26 -144 L22 -28 L5 -28Z" fill="#161217"/>
+  <path d="M-24 -30 L-5 -30 L-4 -5 Q-4 3 -11 3 L-20 3 Q-26 3 -25 -5Z M5 -30 L24 -30 L25 -5 Q26 3 20 3 L11 3 Q4 3 4 -5Z" fill="#0c090c" stroke="#3b3338" stroke-width="1"/>
+  <path d="M-42 -388 Q0 -400 42 -388 Q46 -350 40 -312 Q36 -298 38 -282 Q50 -210 55 -126 Q28 -118 0 -121 Q-28 -118 -55 -126 Q-50 -210 -38 -282 Q-36 -298 -40 -312 Q-46 -350 -42 -388Z" fill="url(#cB)" stroke="#0e0a0c" stroke-width="1.8"/>
+  <path d="M0 -380 V-122" stroke="#0b080a" stroke-width="2"/><path d="M0 -190 L-5 -122 M0 -190 L5 -122" stroke="#0b080a" stroke-width="1.2" fill="none"/>
+  <path d="M-38 -306 Q0 -294 38 -306 L38 -292 Q0 -280 -38 -292Z" fill="#241e22" stroke="#0b080a" stroke-width="1"/>
+  <path d="M-34 -370 Q-32 -320 -38 -282 M34 -370 Q32 -320 38 -282" stroke="#5a4e55" stroke-width="2" fill="none" opacity=".45"/>
+  <path d="M-42 -386 Q-58 -366 -58 -322 Q-58 -272 -55 -240 L-41 -240 Q-42 -292 -38 -340Z" fill="url(#cB)" stroke="#0e0a0c" stroke-width="1.6"/>
+  <path d="M42 -386 Q58 -366 58 -322 Q58 -272 55 -240 L41 -240 Q42 -292 38 -340Z" fill="url(#cB)" stroke="#0e0a0c" stroke-width="1.6"/>
+  <path d="M-56 -244 H-40 V-236 H-56Z M56 -244 H40 V-236 H56Z" fill="#221c20" stroke="#4a4148" stroke-width=".8"/>
+  <path d="M-55 -237 H-41 Q-40 -218 -44 -208 Q-49 -203 -53 -209 Q-56 -218 -55 -237Z M55 -237 H41 Q40 -218 44 -208 Q49 -203 53 -209 Q56 -218 55 -237Z" fill="#fde3d2" stroke="#a86f72" stroke-width=".9"/>
+  <path d="M-38 -402 Q-52 -396 -48 -380 Q-40 -370 -26 -378Z M38 -402 Q52 -396 48 -380 Q40 -370 26 -378Z" fill="#b9b4b8" stroke="#7d787d" stroke-width="1.2"/>
+  <path d="M-30 -424 C-34 -456 -14 -464 0 -464 C14 -464 34 -456 30 -424 C30 -408 26 -400 24 -392 C38 -372 44 -342 42 -314 C44 -292 40 -276 46 -250 C38 -262 32 -252 26 -266 C20 -252 10 -262 4 -248 C-2 -264 -10 -252 -18 -266 C-26 -252 -36 -262 -44 -250 C-38 -276 -44 -292 -42 -314 C-44 -342 -38 -372 -24 -392 C-26 -400 -30 -408 -30 -424Z" fill="url(#hB)" stroke="#1b0f0b" stroke-width="1.4"/>
+  <path d="M-16 -456 C-24 -420 -20 -380 -28 -330 C-32 -296 -26 -270 -30 -254 M0 -460 C-4 -420 4 -380 -2 -320 C-6 -290 0 -268 -2 -252 M16 -456 C24 -420 20 -380 30 -330 C34 -296 28 -270 34 -254" fill="none" stroke="#9a6a52" stroke-width="1.6" opacity=".55" stroke-linecap="round"/>
+  <path d="M-22 -452 Q0 -470 22 -452" fill="none" stroke="#d0a07c" stroke-width="4" opacity=".4" stroke-linecap="round"/>
+</svg>`;
 const walker = (style, cls = '') => `<div class="walker ${cls}" style="${style}">${backSVG()}</div>`;
 
 const DEFS = `<svg width="0" height="0" style="position:absolute"><defs>
@@ -255,7 +259,7 @@ function girlScene() {
 function journey() {
   mode = { snow: 1, magic: 1, fire: 0 };
   const star = layer(20, `<g class="float">${glow(850,380,90)}<path d="M850 355 L856 374 L876 380 L856 386 L850 406 L844 386 L824 380 L844 374Z" fill="#fff6d6"/></g>`);
-  shot(forest() + star + girlImg('--ah:' + (small() ? 40 : 46) + '%;--ax:50%;--ab:2%') + forestFront(), 'follow', 20, 2000);
+  shot(forest() + star + walker('--x0:50%;--y0:3%;--h0:' + (small() ? 40 : 46) + '%') + forestFront(), 'follow', 20, 2000);
   after(900, () => say('<p>She followed the little star, deep into the winter forest...</p>'));
   after(9000, () => say('<p>where the lake held the moon, and the lights remembered her name.</p>'));
   after(14500, () => buttons([['Open the castle doors', () => go(3)]]));
@@ -267,7 +271,7 @@ function reveal() {
     shot(hall(HALL_C()) + girlImg('--ah:' + (small() ? 62 : 70) + '%;--ax:50%'), 'push', 16, 2200);
     after(1800, () => { say('<h1>HAPPY BIRTHDAY PRACHI!</h1><h2>25 DECEMBER</h2>'); chime(); buttons([['Reveal Your Surprise', () => go(4)]]); });
   };
-  shot(forest(.7) + girlImg('--ah:' + (small() ? 30 : 34) + '%;--ax:50%;--ab:1%') + forestFront(), 'zoomin', 26, 2000);
+  shot(forest(.7) + walker('--x0:50%;--y0:2%;--h0:' + (small() ? 32 : 38) + '%') + forestFront(), 'zoomin', 26, 2000);
   after(1000, () => say('<p>And the doors began to open...</p>'));
   after(4500, () => { world.querySelector('.castle').classList.add('open'); chime([523, 659, 784, 1047], .22); });
   after(16500, hallCam);
