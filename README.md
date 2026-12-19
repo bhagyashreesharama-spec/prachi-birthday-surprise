@@ -4,7 +4,7 @@ A cinematic anime-style birthday movie for Prachi (25 December). Plain HTML, CSS
 
 ## Files
 - `index.html`, `style.css`, `script.js` : the movie
-- `art/prachi.png` : the one illustrated Prachi used in every scene
+- `art/prachi.png` (front) and `art/prachi-back.png` (back) : the illustrated Prachi used in every scene
 - `photos/1.jpg` to `6.jpg` : album photos (captions are in `script.js`, array `album`)
 
 ## Run

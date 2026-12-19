@@ -11,7 +11,7 @@ const many = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
 /* ---------- THE GIRL ----------
    Front view  = the illustrated Prachi (art/prachi.png), the SAME picture in every scene.
    Back view   = a drawn silhouette with the same hair, black long coat, grey muffler, black trousers and boots. */
-const girlImg = (style = '', cls = '') => `<div class="actor ${cls}" style="${style}"><img src="art/prachi.png" alt="Prachi" draggable="false"><i class="shade"></i></div>`;
+const girlImg = (style = '', cls = '', back = false) => `<div class="actor ${cls}" style="${style};--ar:${back ? '390/1400' : '454/1400'}"><img src="${back ? 'art/prachi-back.png' : 'art/prachi.png'}" alt="Prachi" draggable="false"><i class="shade"></i></div>`;
 const backSVG = () => `<svg class="gback" viewBox="-70 -466 140 472" aria-hidden="true">
   <defs><linearGradient id="cB" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1d181c"/><stop offset=".35" stop-color="#3b3338"/><stop offset=".65" stop-color="#2a2428"/><stop offset="1" stop-color="#141013"/></linearGradient>
   <linearGradient id="hB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a2f23"/><stop offset=".35" stop-color="#2d1a14"/><stop offset=".8" stop-color="#3f271c"/><stop offset="1" stop-color="#5a3a2a"/></linearGradient></defs>
@@ -259,7 +259,7 @@ function girlScene() {
 function journey() {
   mode = { snow: 1, magic: 1, fire: 0 };
   const star = layer(20, `<g class="float">${glow(850,380,90)}<path d="M850 355 L856 374 L876 380 L856 386 L850 406 L844 386 L824 380 L844 374Z" fill="#fff6d6"/></g>`);
-  shot(forest() + star + walker('--x0:50%;--y0:3%;--h0:' + (small() ? 40 : 46) + '%') + forestFront(), 'follow', 20, 2000);
+  shot(forest() + star + girlImg('--ah:' + (small() ? 44 : 50) + '%;--ax:50%;--ab:2%', '', true) + forestFront(), 'follow', 20, 2000);
   after(900, () => say('<p>She followed the little star, deep into the winter forest...</p>'));
   after(9000, () => say('<p>where the lake held the moon, and the lights remembered her name.</p>'));
   after(14500, () => buttons([['Open the castle doors', () => go(3)]]));
@@ -271,7 +271,7 @@ function reveal() {
     shot(hall(HALL_C()) + girlImg('--ah:' + (small() ? 62 : 70) + '%;--ax:50%'), 'push', 16, 2200);
     after(1800, () => { say('<h1>HAPPY BIRTHDAY PRACHI!</h1><h2>25 DECEMBER</h2>'); chime(); buttons([['Reveal Your Surprise', () => go(4)]]); });
   };
-  shot(forest(.7) + walker('--x0:50%;--y0:2%;--h0:' + (small() ? 32 : 38) + '%') + forestFront(), 'zoomin', 26, 2000);
+  shot(forest(.7) + girlImg('--ah:' + (small() ? 34 : 40) + '%;--ax:50%;--ab:1%', '', true) + forestFront(), 'zoomin', 26, 2000);
   after(1000, () => say('<p>And the doors began to open...</p>'));
   after(4500, () => { world.querySelector('.castle').classList.add('open'); chime([523, 659, 784, 1047], .22); });
   after(16500, hallCam);
