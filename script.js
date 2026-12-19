@@ -247,16 +247,15 @@ function girlScene() {
   mode = { snow: 1, magic: 0, fire: 0 };
   const star = layer(22, `<g class="fall">${glow(940,330,75)}<path d="M940 305 L946 324 L966 330 L946 336 L940 356 L934 336 L914 330 L934 324Z" fill="#fff6d6"/><path d="M955 320 L1100 215" stroke="#ffe2a8" stroke-width="4" opacity=".6" stroke-linecap="round"/></g>`);
   // one continuous shot: she walks slowly through the snowy street, then the star falls
-  shot(street() + girlImg('--ah:' + (small() ? 64 : 78) + '%;--ax:var(--x0);--x0:22%;--x1:50%;--wt:10s', 'walk walkin') + streetFront(), 'travel', 26, 2000);
+  shot(street() + girlImg('--ah:' + (small() ? 64 : 78) + '%;--ax:50%') + streetFront(), 'travel', 26, 2000);
   after(900, () => say('<p>A quiet December evening...</p>'));
-  after(10500, () => { const a = world.querySelector('.actor'); a.style.left = '50%'; a.style.animation = ''; a.classList.remove('walk', 'walkin'); a.classList.add('look'); });
   after(11000, () => { world.querySelector('.cam').insertAdjacentHTML('beforeend', star); });
   after(15500, () => { mode.magic = 1; chime(); say('<p>“Somewhere in this beautiful universe, a special day is waiting...”</p>'); buttons([['Continue', () => go(2)]]); });
 },
 function journey() {
   mode = { snow: 1, magic: 1, fire: 0 };
   const star = layer(20, `<g class="float">${glow(850,380,90)}<path d="M850 355 L856 374 L876 380 L856 386 L850 406 L844 386 L824 380 L844 374Z" fill="#fff6d6"/></g>`);
-  shot(forest() + star + walker('--x0:45%;--y0:3%;--h0:58%;--x1:50.3%;--y1:32%;--h1:9%;--wt:17s', 'walking walkp') + forestFront(), 'follow', 20, 2000);
+  shot(forest() + star + girlImg('--ah:' + (small() ? 40 : 46) + '%;--ax:50%;--ab:2%') + forestFront(), 'follow', 20, 2000);
   after(900, () => say('<p>She followed the little star, deep into the winter forest...</p>'));
   after(9000, () => say('<p>where the lake held the moon, and the lights remembered her name.</p>'));
   after(14500, () => buttons([['Open the castle doors', () => go(3)]]));
@@ -268,7 +267,7 @@ function reveal() {
     shot(hall(HALL_C()) + girlImg('--ah:' + (small() ? 62 : 70) + '%;--ax:50%'), 'push', 16, 2200);
     after(1800, () => { say('<h1>HAPPY BIRTHDAY PRACHI!</h1><h2>25 DECEMBER</h2>'); chime(); buttons([['Reveal Your Surprise', () => go(4)]]); });
   };
-  shot(forest(.7) + walker('--x0:46%;--y0:5%;--h0:34%;--x1:50%;--y1:33%;--h1:9%;--wt:15s', 'walking walkp') + forestFront(), 'zoomin', 26, 2000);
+  shot(forest(.7) + girlImg('--ah:' + (small() ? 30 : 34) + '%;--ax:50%;--ab:1%') + forestFront(), 'zoomin', 26, 2000);
   after(1000, () => say('<p>And the doors began to open...</p>'));
   after(4500, () => { world.querySelector('.castle').classList.add('open'); chime([523, 659, 784, 1047], .22); });
   after(16500, hallCam);
@@ -299,7 +298,7 @@ function room() {
 },
 function letter() {
   mode = { snow: 0, magic: 1, fire: 0 };
-  shot(hall(HALL_C()) + girlImg('--ah:' + (small() ? 50 : 76) + '%;--ax:50%', 'sway'), 'push', 30, 1800);
+  shot(hall(HALL_C()) + girlImg('--ah:' + (small() ? 50 : 76) + '%;--ax:50%'), 'push', 30, 1800);
   ui.innerHTML = `<div class="paper letter">${LETTER}</div>`;
   after(500, () => buttons([['The final scene', () => go(6)]]));
 },
@@ -308,9 +307,8 @@ function ending() {
   const hill = layer(4, sky()) + layer(9, hills(690,'#3b3574',110) + town(760,15,'#423a76',.55) + xmas(1100,770,.6) + glow(800,740,520))
    + layer(18, `<path d="M-100 900 Q300 800 640 760 Q820 730 1000 775 Q1300 850 1800 900 V1000 H-100Z" fill="url(#snow)"/>`);
   const h = small() ? 40 : 46;
-  shot(hill + `<div class="turn" style="--ah:${h}%;--ax:50%;--ab:13%"><div class="tb">${backSVG().replace('class="gback"', 'class="gback still"')}</div>${girlImg('--ah:100%;--ax:50%;--ab:0%', 'tf')}</div>` + layer(26, pine(170,960,1.6) + pine(1450,950,1.4)), 'rise', 20, 2200);
+  shot(hill + girlImg('--ah:' + h + '%;--ax:50%;--ab:11%') + layer(26, pine(170,960,1.6) + pine(1450,950,1.4)), 'rise', 20, 2200);
   after(900, () => say('<p>One birthday.<br>One beautiful soul.<br>A million magical memories.</p>'));
-  after(6500, () => world.querySelector('.turn').classList.add('front'));
   after(10500, () => { say('<h1>HAPPY BIRTHDAY PRACHI</h1><h2>MERRY CHRISTMAS</h2><p>Made with love, just for you.<br>Bhagyashri</p>'); chime(); buttons([['Replay the movie', () => go(0)], ['Back to the birthday room', () => go(4)]]); });
 }];
 
