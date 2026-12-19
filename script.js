@@ -1,108 +1,34 @@
 'use strict';
 const $ = s => document.querySelector(s);
-const world = $('#world'), ui = $('#ui'), cap = $('#caption'), actions = $('#actions'), fade = $('#fade'), film = $('#film');
+const world = $('#world'), ui = $('#ui'), cap = $('#caption'), actions = $('#actions'), film = $('#film');
+const small = () => innerWidth < 700;
 
 /* ---------- seeded random, so scenery is identical on every replay ---------- */
 let seed = 1;
 const rnd = (a = 1, b = 0) => { seed = (seed * 16807) % 2147483647; return b + (seed / 2147483647) * (a - b); };
 const many = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
 
-/* ---------- THE GIRL: one rig, one palette, every scene ---------- */
-const INK = '#2a1c33', SKIN = '#fde3d2', SKINLINE = '#a86f72';
-const HEAD = 'translate(0 -288) scale(.72) translate(0 288)'; // slim, grown-up anime proportions
-const boot = x => `<path d="M${x-11} -84 L${x+11} -84 Q${x+9} -45 ${x+10} -14 Q${x+17} -2 ${x+8} 2 L${x-9} 2 L${x-9} 8 L${x-4} 8 L${x-4} 2 Q${x-14} -4 ${x-10} -16 Q${x-9} -45 ${x-11} -84Z" fill="#1b1618" stroke="${INK}" stroke-width="1.6"/>
-<path d="M${x-13} -90 Q${x} -98 ${x+13} -90 L${x+12} -79 Q${x} -85 ${x-12} -79Z" fill="#2a2326" stroke="#4a4044" stroke-width="1"/><path d="M${x-5} -70 Q${x-4} -40 ${x-5} -18" stroke="#9a78a8" stroke-width="2" fill="none" opacity=".7"/>`;
-const leg = (x, cls) => `<g class="o ${cls}"><path d="M${x-11} -172 L${x+11} -172 L${x+12} -80 L${x-12} -80Z" fill="#141114"/>${boot(x)}</g>`;
-const arm = s => `<path d="M${s*28} -270 Q${s*47} -268 ${s*52} -244 Q${s*58} -200 ${s*69} -150 Q${s*61} -142 ${s*52} -148 Q${s*42} -188 ${s*31} -232Z" fill="url(#coatS)" stroke="${INK}" stroke-width="1.8"/>
-<path d="M${s*50} -155 Q${s*60} -160 ${s*71} -155 L${s*71} -145 Q${s*60} -140 ${s*51} -146Z" fill="#2a2326" stroke="#4a4044" stroke-width="1"/>
-<path d="M${s*55} -144 Q${s*53} -130 ${s*58} -120 Q${s*60} -113 ${s*63} -121 L${s*65} -112 Q${s*68} -109 ${s*68} -119 Q${s*72} -112 ${s*72} -123 L${s*68} -144Z" fill="${SKIN}" stroke="${SKINLINE}" stroke-width=".9"/>`;
-const coat = `<g class="o coatsway"><path d="M-31 -274 Q0 -283 31 -274 Q43 -250 37 -210 Q40 -140 46 -62 Q0 -52 -46 -62 Q-40 -140 -37 -210 Q-43 -250 -31 -274Z" fill="url(#coatG)" stroke="${INK}" stroke-width="1.8"/>
-<path d="M-15 -276 Q0 -268 15 -276 L19 -190 Q0 -184 -19 -190Z" fill="#e6d9c8" stroke="#a89886" stroke-width="1"/>
-<path d="M-15 -190 Q0 -184 15 -190 L17 -74 Q0 -70 -17 -74Z" fill="#14100f"/>
-<path d="M-16 -276 L-26 -236 L-20 -190 M16 -276 L26 -236 L20 -190" fill="none" stroke="#6a5e63" stroke-width="2.4" stroke-linecap="round"/>
-<path d="M-37 -210 Q-40 -140 -46 -62 M37 -210 Q40 -140 46 -62" stroke="#0d0a0c" stroke-width="2" fill="none"/>
-<path d="M-8 -230 q8 4 16 0 M-10 -212 q10 4 20 0" stroke="#c8b9a6" stroke-width="1" fill="none" opacity=".7"/></g>`;
-const belt = `<path d="M26 -276 Q12 -230 -30 -150" stroke="#0c0a0b" stroke-width="3" fill="none"/><path d="M-44 -170 Q-30 -178 -22 -168 L-24 -132 Q-36 -124 -46 -132Z" fill="#0f0c0e" stroke="#4a4044" stroke-width="1.2"/><circle cx="-32" cy="-168" r="2" fill="#c9cde6"/>`;
-const eye = x => { const o = x < 0 ? -1 : 1; return `<g><path d="M${x-13} -336 Q${x-2} -348 ${x+13} -339 Q${x+11} -321 ${x+1} -318 Q${x-10} -320 ${x-13} -336Z" fill="#fff"/>
-<ellipse cx="${x}" cy="-331.5" rx="9" ry="11.8" fill="url(#iris)"/><ellipse cx="${x}" cy="-333" rx="4" ry="5.8" fill="#160a08"/>
-<path d="M${x-6} -325 Q${x} -319.5 ${x+6} -325" fill="none" stroke="#f3c895" stroke-width="2" stroke-linecap="round"/>
-<ellipse cx="${x-3.6}" cy="-337" rx="3.2" ry="3.8" fill="#fff"/><circle cx="${x+4}" cy="-326" r="1.6" fill="#fff"/>
-<path d="M${x-o*13} -336 Q${x-o*3} -350 ${x+o*13} -341 L${x+o*19} -343 L${x+o*13} -336 Q${x+o*3} -345 ${x-o*4} -343 Q${x-o*9} -341 ${x-o*13} -336Z" fill="#231312" stroke="#231312" stroke-width="1.2" stroke-linejoin="round"/>
-<path d="M${x-9} -348 Q${x} -354 ${x+10} -348" fill="none" stroke="#b47c78" stroke-width="1"/><path d="M${x-o*4} -318 Q${x+o*5} -317 ${x+o*10} -323" fill="none" stroke="#6d4248" stroke-width="1" stroke-linecap="round"/></g>`; };
-const earring = x => `<g fill="#f7f8ff" stroke="#c9cde6" stroke-width="1"><path d="M${x} -320 v12" fill="none"/><circle cx="${x}" cy="-320" r="2.5"/><path d="M${x} -309 q6 8 0 13 q-6 -5 0 -13Z"/></g>`;
-const flower = (x, y) => `<g transform="translate(${x} ${y})" fill="#fff" stroke="#c3bdd6" stroke-width=".8">${[0,72,144,216,288].map(a=>`<ellipse cy="-7" rx="4.5" ry="7" transform="rotate(${a})"/>`).join('')}<circle r="3.2" fill="#ffd58a"/></g>`;
-const strands = (d, c = '#8a5c48', w = 1.3, op = .75) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" opacity="${op}"/>`;
-const scarfKnot = `<path d="M-23 -292 Q0 -277 23 -292 Q33 -279 24 -267 Q0 -252 -24 -267 Q-33 -279 -23 -292Z" fill="#aaa5a9" stroke="#7d787d" stroke-width="1.4"/>
-<path d="M-22 -275 Q0 -262 23 -277 M-18 -285 Q0 -274 18 -286" fill="none" stroke="#8f8a8f" stroke-width="1.8"/>`;
+/* ---------- THE GIRL ----------
+   Front view  = the illustrated Prachi (art/prachi.png), the SAME picture in every scene.
+   Back view   = a drawn silhouette with the same hair, black long coat, grey muffler, black trousers and boots. */
+const girlImg = (style = '', cls = '') => `<div class="actor ${cls}" style="${style}"><img src="art/prachi.png" alt="Prachi" draggable="false"><i class="shade"></i></div>`;
+const backSVG = () => `<svg class="gback" viewBox="-120 -455 240 462" aria-hidden="true">
+  <ellipse cx="0" cy="3" rx="72" ry="7" fill="#0b0d33" opacity=".38"/>
+  <g class="lg lgA"><path d="M-29 -110 L-3 -110 L-4 -30 L-27 -30Z" fill="#17131a"/><path d="M-28 -32 L-4 -32 L-3 -4 Q-3 3 -10 3 L-24 3 Q-30 3 -29 -4Z" fill="#0d0a0d" stroke="#3a3238" stroke-width="1.2"/><path d="M-26 1 H-6" stroke="#4a4148" stroke-width="1.5"/></g>
+  <g class="lg lgB"><path d="M3 -110 L29 -110 L27 -30 L4 -30Z" fill="#17131a"/><path d="M4 -32 L28 -32 L29 -4 Q30 3 24 3 L10 3 Q3 3 3 -4Z" fill="#0d0a0d" stroke="#3a3238" stroke-width="1.2"/><path d="M6 1 H26" stroke="#4a4148" stroke-width="1.5"/></g>
+  <g class="torso">
+   <path d="M-46 -318 Q0 -334 46 -318 Q54 -270 50 -226 Q56 -150 60 -92 Q0 -80 -60 -92 Q-56 -150 -50 -226 Q-54 -270 -46 -318Z" fill="url(#coatB)" stroke="#120e10" stroke-width="2"/>
+   <path d="M0 -300 V-86" stroke="#0e0a0c" stroke-width="2.2" opacity=".8"/><path d="M-50 -226 Q-56 -150 -60 -92 M50 -226 Q56 -150 60 -92" stroke="#0e0a0c" stroke-width="1.5" fill="none"/>
+   <path d="M-36 -322 Q-48 -318 -50 -304 Q-40 -292 -26 -298Z M36 -322 Q48 -318 50 -304 Q40 -292 26 -298Z" fill="#b6b1b5" stroke="#7d787d" stroke-width="1.4"/>
+   <path d="M-44 -306 q8 6 16 0 M44 -306 q-8 6 -16 0" stroke="#8f8a8f" stroke-width="1.6" fill="none"/>
+   <g class="arm armA"><path d="M-46 -314 Q-66 -296 -68 -240 Q-70 -200 -66 -166 L-48 -166 Q-48 -220 -42 -276Z" fill="url(#coatB)" stroke="#120e10" stroke-width="1.8"/><path d="M-69 -170 H-47 V-160 H-69Z" fill="#251f23" stroke="#4a4148" stroke-width="1"/><path d="M-66 -160 H-50 Q-48 -140 -52 -132 Q-58 -126 -64 -132 Q-68 -140 -66 -160Z" fill="#fde3d2" stroke="#a86f72" stroke-width="1"/></g>
+   <g class="arm armB"><path d="M46 -314 Q66 -296 68 -240 Q70 -200 66 -166 L48 -166 Q48 -220 42 -276Z" fill="url(#coatB)" stroke="#120e10" stroke-width="1.8"/><path d="M69 -170 H47 V-160 H69Z" fill="#251f23" stroke="#4a4148" stroke-width="1"/><path d="M66 -160 H50 Q48 -140 52 -132 Q58 -126 64 -132 Q68 -140 66 -160Z" fill="#fde3d2" stroke="#a86f72" stroke-width="1"/></g>
+   <g class="hairB"><path d="M-42 -382 C-48 -436 -22 -452 0 -452 C22 -452 48 -436 42 -382 C42 -352 34 -338 32 -322 C44 -290 50 -262 50 -226 C52 -196 46 -176 50 -146 C42 -158 36 -150 28 -164 C22 -150 12 -160 4 -146 C-4 -162 -14 -150 -22 -164 C-30 -150 -40 -158 -50 -146 C-46 -176 -52 -196 -50 -226 C-50 -262 -44 -290 -32 -322 C-34 -338 -42 -352 -42 -382Z" fill="url(#hairB)" stroke="#1b0f0b" stroke-width="1.6"/>
+    <path d="M-20 -440 C-32 -390 -26 -330 -36 -262 C-40 -222 -34 -190 -38 -160 M2 -448 C-4 -390 6 -320 -2 -250 C-6 -210 0 -180 -2 -152 M24 -438 C34 -390 28 -330 38 -262 C42 -222 36 -190 40 -160" fill="none" stroke="#8a5c48" stroke-width="2" opacity=".5" stroke-linecap="round"/>
+    <path d="M-30 -430 Q0 -458 30 -430" fill="none" stroke="#c9906c" stroke-width="5" opacity=".45" stroke-linecap="round"/></g>
+  </g></svg>`;
+const walker = (style, cls = '') => `<div class="walker ${cls}" style="${style}">${backSVG()}</div>`;
 
-function girlFront(cls) {
-  return `<g class="girl ${cls}"><g class="o bob">
-  <g transform="translate(0 -36)"><g transform="${HEAD}"><g class="o hair"><path d="M-48 -385 C-82 -350 -66 -300 -74 -260 C-82 -215 -62 -190 -92 -140 C-68 -146 -58 -158 -56 -172 C-56 -140 -66 -112 -82 -92 C-40 -108 -30 -150 -30 -200 L30 -200 C30 -140 46 -108 88 -96 C68 -122 58 -148 62 -176 C72 -152 86 -142 100 -142 C66 -186 84 -222 74 -264 C66 -304 84 -350 48 -385 C24 -418 -24 -418 -48 -385Z" fill="url(#hairG)"/>
-   ${strands('M-60 -300 C-68 -240 -50 -190 -78 -146 M-48 -250 C-44 -190 -52 -140 -70 -106 M60 -300 C70 -240 52 -190 90 -144 M46 -250 C46 -180 56 -130 78 -103')}</g></g></g>
-  ${leg(-13,'legA')}${leg(13,'legB')}
-  <g transform="translate(0 -36)"><g class="o breathe">
-   <g class="o armL">${arm(-1)}</g>${coat}${belt}
-   <g transform="${HEAD}"><g class="o head">
-    <path d="M-10 -306 L10 -306 Q10 -286 14 -272 L-14 -272 Q-10 -286 -10 -306Z" fill="#f2c6b4"/>
-    <path d="M-43 -360 C-43 -398 43 -398 43 -360 C43 -336 39 -320 26 -305 C15 -294 7 -286 0 -285 C-7 -286 -15 -294 -26 -305 C-39 -320 -43 -336 -43 -360Z" fill="${SKIN}" stroke="${SKINLINE}" stroke-width="1"/>
-    <g class="o eyes">${eye(-20)}${eye(20)}</g>
-    <path d="M-34 -354 Q-22 -362 -8 -356 M8 -356 Q22 -362 34 -354" fill="none" stroke="#3a211d" stroke-width="2.2" stroke-linecap="round"/>
-    <path d="M1.5 -320 Q3.5 -313 0 -311.5" fill="none" stroke="#c48478" stroke-width="1.3" stroke-linecap="round"/><circle cx="-1" cy="-316" r="1.2" fill="#fff" opacity=".8"/>
-    <ellipse cx="-27" cy="-313" rx="10" ry="4.5" fill="#ff8fa3" opacity=".3"/><ellipse cx="27" cy="-313" rx="10" ry="4.5" fill="#ff8fa3" opacity=".3"/>
-    <g class="blush2" stroke="#e8718f" stroke-width="1"><path d="M-32 -311 l3 -5 M-26 -311 l3 -5 M23 -311 l3 -5 M29 -311 l3 -5"/></g>
-    <g class="mouth-soft"><path d="M-7 -300 Q-3 -303 0 -301 Q3 -303 7 -300 Q0 -298.5 -7 -300Z" fill="#c4606c"/><path d="M-7 -300 Q0 -299 7 -300 Q4 -294.5 0 -294.5 Q-4 -294.5 -7 -300Z" fill="#e5858d"/><path d="M-2 -296.5 h4" stroke="#fff" stroke-width="1" opacity=".7"/></g>
-    <g class="mouth-smile"><path d="M-10 -302 Q0 -298.5 10 -302 Q6 -291 0 -291 Q-6 -291 -10 -302Z" fill="#b85464" stroke="#d9737f" stroke-width="1.8" stroke-linejoin="round"/><path d="M-7 -300 Q0 -297.5 7 -300" stroke="#fff" stroke-width="2" fill="none"/></g>
-    <g class="o hair2" fill="url(#hairG)">
-     <path d="M-50 -340 C-60 -400 -36 -419 0 -419 C38 -419 60 -400 50 -340 C45 -370 24 -382 -6 -400 C-28 -386 -44 -372 -50 -340Z"/>
-     <path d="M-6 -404 C-42 -408 -57 -382 -53 -340 C-50 -300 -60 -262 -72 -214 C-52 -232 -42 -262 -41 -296 C-43 -328 -43 -350 -34 -365 C-24 -379 -12 -387 -6 -400Z"/>
-     <path d="M-6 -404 C36 -412 58 -382 53 -340 C50 -300 66 -268 56 -228 C50 -198 64 -176 78 -166 C46 -168 32 -198 36 -234 C41 -262 38 -282 42 -308 C44 -340 39 -354 28 -368 C16 -382 0 -388 -6 -400Z"/>
-     <path d="M-8 -402 C-22 -380 -24 -356 -40 -340 C-36 -368 -26 -392 -8 -402Z"/>
-    </g>
-    ${strands('M-10 -408 C-40 -396 -50 -368 -47 -330 C-45 -292 -54 -258 -66 -224 M-2 -408 C32 -402 48 -376 47 -336 C46 -296 58 -268 50 -230 C46 -206 56 -184 68 -172 M-14 -400 C-30 -386 -38 -368 -44 -350')}
-    ${strands('M-38 -386 Q-26 -404 -13 -408 M6 -408 Q28 -404 40 -386', '#c9906c', 4, .6)}
-    ${earring(-44)}${earring(44)}
-   </g></g>
-   <g class="o tail"><path d="M10 -272 Q32 -262 42 -222 Q52 -192 76 -180 L62 -165 Q38 -174 29 -208 Q23 -240 4 -258Z" fill="#b9b4b8" stroke="#7d787d" stroke-width="1.4"/><path d="M76 -180 l9 5 M72 -175 l8 8 M68 -170 l6 9" stroke="#b9b4b8" stroke-width="2.4"/></g>
-   ${scarfKnot}
-   <g class="o armswing"><g class="o armR">${arm(1)}</g></g>
-  </g></g></g></g>`;
-}
-
-function girlBack() {
-  return `<g class="girl back walking"><g class="o bob">${leg(-13,'legA')}<g class="o" style="animation-delay:-.65s">${leg(13,'legB')}</g>
-  <g transform="translate(0 -36)"><g class="o armswing">${arm(-1)}${arm(1)}</g>${coat}${belt}
-  <path d="M-25 -290 Q0 -278 25 -290 L25 -266 Q0 -256 -25 -266Z" fill="#aaa5a9" stroke="#7d787d" stroke-width="1.4"/>
-  <g transform="${HEAD}"><g class="o hair"><path d="M-50 -350 C-62 -418 62 -418 50 -350 C44 -300 62 -250 70 -215 C78 -180 92 -165 104 -158 C76 -156 62 -172 54 -190 C62 -140 78 -118 90 -102 C52 -106 32 -138 24 -160 C20 -122 6 -96 -10 -80 C-14 -118 -22 -138 -30 -154 C-40 -128 -58 -112 -82 -110 C-58 -140 -54 -168 -56 -190 C-68 -172 -84 -166 -98 -166 C-52 -220 -54 -290 -50 -350Z" fill="url(#hairG)"/>
-  ${strands('M-24 -390 C-42 -320 -30 -230 -66 -126 M-6 -398 C-14 -300 6 -220 -8 -96 M20 -392 C40 -320 22 -230 76 -114 M34 -360 C50 -290 46 -230 88 -168')}
-  ${strands('M-34 -392 Q0 -412 34 -392', '#c9906c', 5, .55)}</g></g></g></g></g>`;
-}
-
-function girlSide() {
-  return `<g class="girl side walking"><g class="o bob">
-  <g transform="translate(0 -36)"><g transform="${HEAD}"><g class="o hair"><path d="M20 -395 C-60 -420 -66 -350 -62 -320 C-60 -270 -90 -230 -130 -190 C-105 -186 -88 -192 -78 -202 C-90 -160 -110 -130 -140 -112 C-80 -108 -44 -160 -28 -215 C-12 -250 -6 -280 -5 -300Z" fill="url(#hairG)"/>${strands('M-30 -380 C-60 -310 -44 -230 -122 -122 M-20 -340 C-20 -260 -60 -200 -96 -130')}</g></g></g>
-  <g class="o legB" style="filter:brightness(.7)">${leg(0,'')}</g>${leg(0,'legA')}
-  <g transform="translate(0 -36)">
-  <path d="M-19 -276 Q8 -285 22 -268 Q30 -236 26 -196 Q30 -130 32 -62 Q-6 -52 -36 -62 Q-30 -130 -25 -196 Q-33 -246 -19 -276Z" fill="url(#coatG)" stroke="${INK}" stroke-width="1.8"/>
-  <g transform="${HEAD}"><g class="o head">
-  <path d="M-9 -308 L12 -308 Q11 -288 15 -272 L-11 -272Z" fill="#f2c6b4"/>
-  <path d="M-30 -370 C-22 -404 40 -404 41 -354 Q40 -342 42 -334 Q44 -325 50 -316 Q50 -313 43 -312 Q45 -306 41 -302 Q44 -298 39 -295 Q38 -286 26 -286 Q8 -286 -10 -300 C-32 -325 -30 -370 -30 -370Z" fill="${SKIN}" stroke="${SKINLINE}" stroke-width="1"/>
-  <g class="o eyes"><path d="M23 -340 Q32 -346 39 -339 Q38 -322 31 -319 Q24 -324 23 -340Z" fill="#fff"/><ellipse cx="32" cy="-331" rx="5.5" ry="10.5" fill="url(#iris)"/><ellipse cx="33" cy="-333" rx="2.4" ry="5" fill="#160a08"/><ellipse cx="30.5" cy="-337" rx="2.2" ry="3.2" fill="#fff"/><path d="M16 -340 L22 -342 Q31 -352 41 -340 Q31 -345 23 -340Z" fill="#231312" stroke="#231312" stroke-width="1.6" stroke-linejoin="round"/></g>
-  <path d="M24 -354 Q32 -360 40 -353" fill="none" stroke="#3a211d" stroke-width="2.2" stroke-linecap="round"/>
-  <ellipse cx="24" cy="-313" rx="9" ry="4.5" fill="#ff8fa3" opacity=".3"/>
-  <path d="M34 -298 Q39 -296 42 -301" fill="none" stroke="#c4606c" stroke-width="2.4" stroke-linecap="round"/>
-  <g class="o hair2" fill="url(#hairG)"><path d="M45 -346 C52 -418 -4 -422 -30 -406 C-62 -386 -50 -340 -50 -320 C-48 -285 -55 -265 -70 -244 C-30 -255 -16 -292 -14 -325 C-8 -360 8 -378 26 -376 C36 -374 42 -362 45 -346Z"/><path d="M24 -380 C0 -378 -12 -345 -8 -310 C-4 -280 -14 -255 -8 -228 C9 -255 9 -285 8 -312 C7 -345 14 -364 24 -380Z"/></g>
-  ${strands('M24 -408 C-20 -410 -42 -380 -40 -330 C-38 -295 -48 -270 -62 -252 M14 -376 C-4 -350 2 -300 -6 -240')}${strands('M-30 -394 Q-8 -412 24 -404', '#c9906c', 4, .6)}
-  ${earring(5)}
-  </g></g>
-  <g class="o tail" style="transform-origin:-10px -270px"><path d="M-10 -276 Q-46 -280 -70 -262 Q-94 -246 -120 -254 L-116 -234 Q-88 -224 -66 -243 Q-42 -262 -8 -258Z" fill="#b9b4b8" stroke="#7d787d" stroke-width="1.4"/></g>
-  <path d="M-21 -290 Q4 -276 21 -288 Q30 -274 18 -266 Q0 -255 -19 -265Z" fill="#aaa5a9" stroke="#7d787d" stroke-width="1.4"/>
-  <path d="M-10 -276 Q10 -268 22 -240 L20 -196 L-6 -200Z" fill="#e6d9c8" opacity=".9"/><path d="M-24 -170 Q-34 -178 -42 -166 L-44 -130 Q-34 -124 -30 -130Z" fill="#0f0c0e"/><g class="o armswing"><path d="M-12 -262 Q9 -272 13 -248 L17 -150 Q6 -142 -6 -149 L-13 -232Z" fill="url(#coatS)" stroke="${INK}" stroke-width="1.8"/><path d="M-7 -156 Q6 -161 18 -156 L18 -146 Q6 -141 -7 -146Z" fill="#2a2326"/><ellipse cx="6" cy="-133" rx="7" ry="13" fill="${SKIN}" stroke="${SKINLINE}" stroke-width=".9"/></g>
-  </g></g></g>`;
-}
-const still = alt => `<div class="walkstill${alt ? ' alt' : ''}"><img src="photos/walk.jpg" alt="Prachi walking through the snowy street"></div>`;
-const at = (x, y, s, inner) => `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="4" rx="105" ry="13" fill="#1b1c55" opacity=".35"/>${inner}</g>`;
-
-/* ---------- backgrounds ---------- */
 const DEFS = `<svg width="0" height="0" style="position:absolute"><defs>
 <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070b2a"/><stop offset=".55" stop-color="#2a2466"/><stop offset=".85" stop-color="#6b4f99"/><stop offset="1" stop-color="#d99ac0"/></linearGradient>
 <linearGradient id="snow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dfe4ff"/><stop offset="1" stop-color="#6a70b4"/></linearGradient>
@@ -114,6 +40,11 @@ const DEFS = `<svg width="0" height="0" style="position:absolute"><defs>
 <linearGradient id="ice" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8d86d0"/><stop offset="1" stop-color="#1a2358"/></linearGradient>
 <radialGradient id="warm"><stop offset="0" stop-color="#ffe2a8" stop-opacity=".95"/><stop offset=".35" stop-color="#ffc56e" stop-opacity=".4"/><stop offset="1" stop-color="#ffc56e" stop-opacity="0"/></radialGradient>
 <radialGradient id="cool"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#cfd8ff" stop-opacity=".45"/><stop offset="1" stop-color="#cfd8ff" stop-opacity="0"/></radialGradient>
+<linearGradient id="night" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#080c2e"/><stop offset="1" stop-color="#26225e"/></linearGradient>
+<linearGradient id="hairB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b3b2c"/><stop offset=".45" stop-color="#2b1913"/><stop offset="1" stop-color="#4f3124"/></linearGradient>
+<linearGradient id="coatB" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2a2428"/><stop offset=".5" stop-color="#3d353a"/><stop offset="1" stop-color="#1b1619"/></linearGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6d2"/><stop offset=".6" stop-color="#ffd98a"/><stop offset="1" stop-color="#ffb85c"/></linearGradient>
+<linearGradient id="beamG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe3a0" stop-opacity=".85"/><stop offset="1" stop-color="#ffd58a" stop-opacity="0"/></linearGradient>
 </defs></svg>`;
 document.body.insertAdjacentHTML('afterbegin', DEFS);
 
@@ -121,8 +52,8 @@ const layer = (d, body) => `<svg class="layer" style="--d:${d}" viewBox="0 0 160
 const glow = (x, y, r, g = 'warm') => `<circle cx="${x}" cy="${y}" r="${r}" fill="url(#${g})"/>`;
 const sky = () => `<rect x="-100" y="-100" width="1800" height="1100" fill="url(#sky)"/>
 ${many(140, () => `<circle class="tw" style="animation-delay:-${rnd(3).toFixed(1)}s" cx="${rnd(1600)|0}" cy="${rnd(520)|0}" r="${rnd(2,.5).toFixed(1)}" fill="#fff"/>`)}
-${glow(1180,170,190,'cool')}<circle cx="1180" cy="170" r="62" fill="#fdf8ea"/><circle cx="1163" cy="155" r="13" fill="#e8e1de" opacity=".6"/>
-${many(5, i => `<g class="cloud" style="animation-delay:-${i*13}s" opacity=".22" fill="#cbb8ee">${many(6, k => `<ellipse cx="${i*350+k*48-60}" cy="${110+i%3*85+rnd(20,-20)}" rx="${rnd(120,60)|0}" ry="${rnd(30,16)|0}"/>`)}</g>`)}`;
+${glow(1390,330,190,'cool')}<circle cx="1390" cy="330" r="62" fill="#fdf8ea"/><circle cx="1373" cy="315" r="13" fill="#e8e1de" opacity=".6"/>
+${many(5, i => `<g class="cloud" style="animation-delay:-${i*13}s" opacity=".22" fill="#cbb8ee">${many(6, k => `<ellipse cx="${i*350+k*48-60}" cy="${400+i%3*60+rnd(20,-20)}" rx="${rnd(120,60)|0}" ry="${rnd(30,16)|0}"/>`)}</g>`)}`;
 const hills = (y, c, amp) => `<path d="M-100 ${y} ${many(6, i => `Q${i*300+50} ${y-rnd(amp,amp/3)|0} ${(i+1)*300-100} ${y} `)}L1800 1000 L-100 1000Z" fill="${c}"/>`;
 
 function house(x, base, w, h, c) {
@@ -171,34 +102,42 @@ const forestFront = () => layer(28, pine(120,930,2) + pine(1490,940,2.1) + pine(
 function castle(x, base, s, open) {
   const tower = (tx, w, h) => `<rect x="${tx-w/2}" y="${-h}" width="${w}" height="${h}" fill="#8e83c4"/><rect x="${tx}" y="${-h}" width="${w/2}" height="${h}" fill="#6f64a8"/><path d="M${tx-w/2-12} ${-h} L${tx} ${-h-w*1.5} L${tx+w/2+12} ${-h}Z" fill="#383374"/><path d="M${tx} ${-h-w*1.5} L${tx+w/4} ${-h-w*.75} Q${tx} ${-h-w*.6} ${tx-w/4} ${-h-w*.75}Z" fill="#eef1ff"/>
     ${many(Math.floor(h/80), i => `<path class="tw" style="animation-duration:${5+i}s" d="M${tx-9} ${-h+60+i*75} v-18 a9 9 0 0 1 18 0 v18Z" fill="#ffd58a"/>`)}`;
-  return `<g transform="translate(${x} ${base}) scale(${s})" class="${open?'open':''}">${glow(0,-200,420,'cool')}${tower(-300,100,330)}${tower(300,100,330)}${tower(-175,90,430)}${tower(175,90,430)}
+  return `<g transform="translate(${x} ${base}) scale(${s})" class="castle ${open?'open':''}">${glow(0,-200,420,'cool')}${tower(-300,100,330)}${tower(300,100,330)}${tower(-175,90,430)}${tower(175,90,430)}
   <rect x="-260" y="-250" width="520" height="250" fill="#9c92d0"/>${tower(0,130,480)}<rect x="-150" y="-290" width="300" height="290" fill="#a79dda"/>
   <path d="M-170 -290 L0 -400 L170 -290Z" fill="#383374"/>
-  <path d="M-92 0 V-150 A92 92 0 0 1 92 -150 V0Z" fill="#ffe6b0"/>${glow(0,-110,190)}
+  <path class="beam" d="M-92 0 L92 0 L430 360 L-430 360Z" fill="url(#beamG)"/>
+  <path d="M-92 0 V-150 A92 92 0 0 1 92 -150 V0Z" fill="url(#gold)"/>
+  <g class="inlight">${glow(0,-110,230)}<path d="M-30 0 L-6 -230 M0 0 V-240 M30 0 L6 -230" stroke="#fff6d2" stroke-width="5" opacity=".55"/><path d="M-60 0 V-100 M60 0 V-100" stroke="#e0a95a" stroke-width="2" opacity=".5"/></g>
   <path class="door doorL" d="M-92 0 V-150 A92 92 0 0 1 0 -242 V0Z" fill="#4b3266" stroke="#ffd58a" stroke-width="5"/>
-  <path class="door doorR" d="M92 0 V-150 A92 92 0 0 0 0 -242 V0Z" fill="#4b3266" stroke="#ffd58a" stroke-width="5"/></g>`;
+  <path class="door doorR" d="M92 0 V-150 A92 92 0 0 0 0 -242 V0Z" fill="#4b3266" stroke="#ffd58a" stroke-width="5"/>
+  <path d="M-92 0 V-150 A92 92 0 0 1 92 -150 V0" fill="none" stroke="#ffd58a" stroke-width="6"/></g>`;
 }
-
 const lights = y => [0,1].map(r => `<path d="M-50 ${y+r*40} ${many(6,i=>`q150 ${90-r*25} 300 0 `)}" fill="none" stroke="#c79c5c" stroke-width="2"/>${many(48, i => { const x = -30+i*36, t = ((x+50)%300)/300; return `<g class="tw" style="animation-delay:-${(i%7)*.4}s">${glow(x, y+r*40+4*t*(1-t)*(45-r*12)+8, 18)}<circle cx="${x}" cy="${y+r*40+4*t*(1-t)*(45-r*12)+8}" r="4" fill="#fff1c4"/></g>`; })}`).join('');
 const windowView = (x, y, w, h) => `<clipPath id="wc${x}"><path d="M${x} ${y+h} V${y+w/2} A${w/2} ${w/2} 0 0 1 ${x+w} ${y+w/2} V${y+h}Z"/></clipPath>
   <g clip-path="url(#wc${x})"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#sky)"/>${glow(x+w*.7,y+h*.25,70,'cool')}<circle cx="${x+w*.7}" cy="${y+h*.25}" r="24" fill="#fdf8ea"/>${many(30,()=>`<circle class="tw" cx="${x+rnd(w)|0}" cy="${y+rnd(h*.7)|0}" r="${rnd(3,1)|0}" fill="#fff"/>`)}${pine(x+w*.22,y+h,.7)}${pine(x+w*.8,y+h,.9)}</g>
   <path d="M${x} ${y+h} V${y+w/2} A${w/2} ${w/2} 0 0 1 ${x+w} ${y+w/2} V${y+h}Z M${x+w/2} ${y} V${y+h} M${x} ${y+h*.55} H${x+w}" fill="none" stroke="#e9d3b0" stroke-width="10"/>
   <path d="M${x-26} ${y+h} h${w+52} v18 h${-(w+52)}Z" fill="#f0e2c8"/>`;
-function hall() {
-  const cake = `<g transform="translate(1130 730)">${glow(0,-130,170)}<path d="M-130 0 Q0 30 130 0 L150 150 H-150Z" fill="#efe9ff"/><ellipse rx="135" ry="22" fill="#fff"/>
+const HALL_C = () => small()
+  ? { tree: [640, 800, .95], cake: [975, 745, .5], gifts: [[735, 800, .7], [830, 812, .7]], win: [[560, 250]] }
+  : { tree: [250, 790, 1.1], cake: [975, 715, .55], gifts: [[470, 790, .9], [560, 806, .9]], win: [[540, 230], [1010, 230]] };
+const HALL_R = () => small()
+  ? { tree: [650, 800, .9], win: [[560, 250]] }
+  : { tree: [150, 790, 1.05], win: [[560, 230], [1010, 230]] };
+function hall(o) {
+  const cake = o.cake ? `<g transform="translate(${o.cake[0]} ${o.cake[1]}) scale(${o.cake[2]})">${glow(0,-130,170)}<path d="M-130 0 Q0 30 130 0 L150 150 H-150Z" fill="#efe9ff"/><ellipse rx="135" ry="22" fill="#fff"/>
    <rect x="-85" y="-70" width="170" height="68" rx="10" fill="#f4bfd6"/><rect x="-55" y="-122" width="110" height="55" rx="9" fill="#fff5fb"/><path d="M-85 -58 q14 22 28 0 q14 22 28 0 q14 22 28 0 q14 22 28 0 q14 22 29 0 q14 22 29 0" fill="none" stroke="#fff" stroke-width="9"/>
-   ${[-30,0,30].map(x=>`<rect x="${x-4}" y="-150" width="8" height="28" fill="#b9a6e8"/><path class="flame" d="M${x} -172 q10 13 0 21 q-10 -8 0 -21" fill="#ffd58a"/>`).join('')}</g>`;
-  return layer(4, `<rect x="-100" y="-100" width="1800" height="1100" fill="url(#wall)"/>${windowView(230,150,270,500)}${windowView(1100,150,270,500)}`)
-   + layer(10, `<path d="M-100 690 H1800 V1000 H-100Z" fill="#3b2650"/>${many(12,i=>`<path d="M${800+(i-6)*90} 690 L${800+(i-6)*260} 1000" stroke="#5b3d70" stroke-width="3"/>`)}
-     ${xmas(590,760,1.35)}${lights(40)}`)
-   + layer(16, cake + [[470,780],[700,800],[400,830]].map(([x,y],i)=>`<g transform="translate(${x} ${y})"><rect x="-38" y="-55" width="76" height="58" fill="${['#9d86d4','#e8a9c6','#e9c27c'][i]}"/><rect x="-7" y="-55" width="14" height="58" fill="#fff6dc"/><path d="M0 -55 q-34 -34 -28 -2 M0 -55 q34 -34 28 -2" fill="none" stroke="#fff6dc" stroke-width="7"/></g>`).join(''));
+   ${[-30,0,30].map(x=>`<rect x="${x-4}" y="-150" width="8" height="28" fill="#b9a6e8"/><path class="flame" d="M${x} -172 q10 13 0 21 q-10 -8 0 -21" fill="#ffd58a"/>`).join('')}</g>` : '';
+  const gifts = (o.gifts || []).map(([x, y, s], i) => `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-38" y="-55" width="76" height="58" fill="${['#9d86d4','#e8a9c6','#e9c27c'][i%3]}"/><rect x="-7" y="-55" width="14" height="58" fill="#fff6dc"/><path d="M0 -55 q-34 -34 -28 -2 M0 -55 q34 -34 28 -2" fill="none" stroke="#fff6dc" stroke-width="7"/></g>`).join('');
+  return layer(4, `<rect x="-100" y="-100" width="1800" height="1100" fill="url(#wall)"/>${o.win.map(([x, y]) => windowView(x, y, 270, 420)).join('')}`)
+   + layer(10, `<path d="M-100 700 H1800 V1000 H-100Z" fill="#3b2650"/>${many(12,i=>`<path d="M${800+(i-6)*90} 700 L${800+(i-6)*260} 1000" stroke="#5b3d70" stroke-width="3"/>`)}
+     ${o.tree ? xmas(o.tree[0], o.tree[1], o.tree[2]) : ''}${lights(40)}`)
+   + layer(16, cake + gifts);
 }
-
 /* ---------- audio (synthesised: no files, no licences) ---------- */
 let ac, musicOn = false, musicTimer, step = 0, userTouchedMusic = false;
 const audio = () => { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); return ac; };
 function tone(f, dur = .5, vol = .12, type = 'sine', delay = 0) {
-  const a = audio(), o = a.createOscillator(), g = a.createGain(), t = a.currentTime + delay;
+  if (!ac) return; if (ac.state === 'suspended') ac.resume(); const a = ac, o = a.createOscillator(), g = a.createGain(), t = a.currentTime + delay;
   o.type = type; o.frequency.value = f;
   g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .015); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
   o.connect(g).connect(a.destination); o.start(t); o.stop(t + dur + .05);
@@ -218,8 +157,8 @@ function setMusic(on) {
 /* ---------- particles: snow, sparkles, fireworks ---------- */
 const cv = $('#fx'), cx = cv.getContext('2d');
 let W, H, flakes = [], sparks = [], mode = { snow: 1, magic: 0, fire: 0 };
-function size() { W = cv.width = innerWidth; H = cv.height = innerHeight; flakes = Array.from({ length: Math.min(240, W / 5) }, () => ({ x: Math.random() * W, y: Math.random() * H, z: Math.random() })); }
-addEventListener('resize', size); size();
+function size() { W = cv.width = film.clientWidth; H = cv.height = film.clientHeight; flakes = Array.from({ length: Math.min(240, W / 5) }, () => ({ x: Math.random() * W, y: Math.random() * H, z: Math.random() })); }
+addEventListener('resize', size); addEventListener('pointerdown', () => audio(), { once: true }); size();
 function burst(x, y, n = 70, power = 4) {
   const hue = [42, 330, 260, 205][Math.random() * 4 | 0];
   for (let i = 0; i < n; i++) { const a = Math.random() * 6.283, v = Math.random() * power + .5; sparks.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1, hue }); }
@@ -244,23 +183,61 @@ let last = 0;
 })(0);
 addEventListener('pointermove', e => { film.style.setProperty('--px', (e.clientX / W - .5) * -1); film.style.setProperty('--py', (e.clientY / H - .5) * -.6); });
 
-/* ---------- director helpers ---------- */
-let timers = [], current = 0;
-const after = (ms, f) => timers.push(setTimeout(f, ms));
-const say = html => { cap.innerHTML = html; };
-const buttons = list => { actions.innerHTML = ''; list.forEach(([label, fn]) => { const b = document.createElement('button'); b.textContent = label; b.onclick = () => { chime([660, 990], .07); fn(); }; actions.appendChild(b); }); };
-const shot = (html, cam = 'push', dur = 16) => { world.innerHTML = `<div class="cam" style="--cam:${cam};--dur:${dur}s">${html}</div>`; };
-const cut = fn => { fade.classList.add('on'); after(750, () => { fn(); fade.classList.remove('on'); }); };
-
+/* ---------- director: timing, captions, buttons, cross-fades (never a black screen) ---------- */
+let timers = [], current = 0, skipping = false, sayTok = 0;
+const after = (ms, fn) => {
+  if (skipping) return fn();
+  const t = { ms, fn, done: false };
+  t.id = setTimeout(() => { t.done = true; fn(); }, ms); timers.push(t);
+};
+// "Skip Intro": run everything that is still waiting, right now, in order, so the scene lands on its final state.
+function skip() {
+  const left = timers.filter(t => !t.done).sort((a, b) => a.ms - b.ms);
+  timers.forEach(t => clearTimeout(t.id)); timers = []; skipping = true;
+  left.forEach(t => { try { t.fn(); } catch (e) { console.error(e); } });
+  skipping = false; world.querySelectorAll('.cam').forEach(c => c.classList.add('in'));
+}
+function stagger() {
+  const items = [];
+  [...cap.children].forEach(el => {
+    if (el.tagName === 'P' && /<br/i.test(el.innerHTML)) {
+      el.innerHTML = el.innerHTML.split(/<br\s*\/?>/i).map(p => `<span class="ln">${p}</span>`).join('');
+      items.push(...el.querySelectorAll('.ln'));
+    } else items.push(el);
+  });
+  items.forEach((el, i) => { el.style.animationDelay = (skipping ? 0 : i * 1.15) + 's'; });
+}
+function say(html) {
+  const tok = ++sayTok;
+  const put = () => { if (tok !== sayTok) return; cap.innerHTML = html; cap.classList.toggle('on', !!html); cap.classList.remove('hide'); if (html) stagger(); };
+  if (!cap.innerHTML || skipping) return put();
+  cap.classList.add('hide'); setTimeout(put, 450);
+}
+function buttons(list) {
+  actions.innerHTML = '';
+  list.forEach(([label, fn], i) => {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.style.animationDelay = i * .15 + 's';
+    b.onclick = () => { audio(); chime([660, 990], .07); fn(); }; actions.appendChild(b);
+  });
+}
+// New shot fades in ON TOP of the old one, so the previous picture stays visible until the new one is solid.
+function shot(html, cam = 'push', dur = 16, fadeMs = 1500) {
+  const d = document.createElement('div');
+  d.className = 'cam'; d.style.cssText = `--cam:${cam};--dur:${dur}s;--fade:${skipping ? 0 : fadeMs}ms`; d.innerHTML = html;
+  const old = [...world.children];
+  world.appendChild(d);
+  requestAnimationFrame(() => requestAnimationFrame(() => d.classList.add('in')));
+  setTimeout(() => old.forEach(o => o.remove()), (skipping ? 0 : fadeMs) + 150);
+  return d;
+}
+const crossfade = (html, cam, dur, ms) => shot(html, cam, dur, ms);
 /* ---------- SCENES ---------- */
+const NIGHT = `<svg class="layer" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><rect x="-100" y="-100" width="1800" height="1100" fill="url(#night)"/><g class="tw">${glow(800,400,90,'cool')}<path d="M800 374 L805 395 L826 400 L805 405 L800 426 L795 405 L774 400 L795 395Z" fill="#fff"/></g></svg>`;
 const scenes = [
 function opening() {
   mode = { snow: 0, magic: 0, fire: 0 };
-  shot(`<svg class="layer" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><rect x="-100" y="-100" width="1800" height="1100" fill="#02030c"/><g class="tw">${glow(800,400,80,'cool')}<path d="M800 374 L805 395 L826 400 L805 405 L800 426 L795 405 L774 400 L795 395Z" fill="#fff"/></g></svg>`, 'push', 5);
-  after(3200, () => cut(() => {
-    mode.snow = 1;
-    shot(street() + streetFront(), 'travel', 24);
-  }));
+  shot(NIGHT, 'push', 6, 1200);
+  after(3200, () => { mode.snow = 1; shot(street() + streetFront(), 'travel', 26, 2400); });
   after(5000, () => say('<p>“Every year, December brings magic...”</p>'));
   after(10500, () => say('<p>“But this year, something is different...”</p>'));
   after(15500, () => say('<p>“Because someone special was born.”</p>'));
@@ -268,50 +245,38 @@ function opening() {
 },
 function girlScene() {
   mode = { snow: 1, magic: 0, fire: 0 };
-  const star = `<g class="fall">${glow(940,330,75)}<path d="M940 305 L946 324 L966 330 L946 336 L940 356 L934 336 L914 330 L934 324Z" fill="#fff6d6"/><path d="M955 320 L1100 215" stroke="#ffe2a8" stroke-width="4" opacity=".6" stroke-linecap="round"/></g>`;
-  // shot A: she watches the sky
-  shot(street(), 'rise', 8); world.firstChild.insertAdjacentHTML('beforeend', still());
-  say('<p>A quiet December evening...</p>');
-  // shot B: from behind
-  after(6500, () => cut(() => { say(''); shot(street() + layer(22, `<g class="walkpath" style="--x0:760px;--y0:900px;--s0:1.3;--x1:750px;--y1:730px;--s1:.55;--wt:8s">${girlBack()}</g>`) + streetFront(), 'follow', 8); }));
-  // shot C: side angle
-  after(14000, () => cut(() => { shot(street() + streetFront(), 'push', 9); world.firstChild.insertAdjacentHTML('beforeend', still(true)); }));
-  // shot D: the star
-  after(21500, () => cut(() => {
-    shot(street() + layer(22, at(800,875,1.3, girlFront('lookup')) + star) + streetFront(), 'push', 14);
-    after(2800, () => world.querySelector('.girl').classList.add('smile'));
-    after(4200, () => { world.querySelector('.girl').classList.add('reach'); chime(); });
-    after(5500, () => { say('<p>“Somewhere in this beautiful universe, a special day is waiting...”</p>'); buttons([['Continue', () => go(2)]]); });
-  }));
-  buttons([['Next scene', () => go(2)]]);
+  const star = layer(22, `<g class="fall">${glow(940,330,75)}<path d="M940 305 L946 324 L966 330 L946 336 L940 356 L934 336 L914 330 L934 324Z" fill="#fff6d6"/><path d="M955 320 L1100 215" stroke="#ffe2a8" stroke-width="4" opacity=".6" stroke-linecap="round"/></g>`);
+  // one continuous shot: she walks slowly through the snowy street, then the star falls
+  shot(street() + girlImg('--ah:' + (small() ? 64 : 78) + '%;--ax:var(--x0);--x0:22%;--x1:50%;--wt:10s', 'walk walkin') + streetFront(), 'travel', 26, 2000);
+  after(900, () => say('<p>A quiet December evening...</p>'));
+  after(10500, () => { const a = world.querySelector('.actor'); a.style.left = '50%'; a.style.animation = ''; a.classList.remove('walk', 'walkin'); a.classList.add('look'); });
+  after(11000, () => { world.querySelector('.cam').insertAdjacentHTML('beforeend', star); });
+  after(15500, () => { mode.magic = 1; chime(); say('<p>“Somewhere in this beautiful universe, a special day is waiting...”</p>'); buttons([['Continue', () => go(2)]]); });
 },
 function journey() {
   mode = { snow: 1, magic: 1, fire: 0 };
-  const star = `<g class="float">${glow(850,380,90)}<path d="M850 355 L856 374 L876 380 L856 386 L850 406 L844 386 L824 380 L844 374Z" fill="#fff6d6"/></g>`;
-  shot(forest() + layer(20, star + `<g class="walkpath" style="--x0:720px;--y0:920px;--s0:1.15;--x1:795px;--y1:668px;--s1:.28;--wt:18s">${girlBack()}</g>`) + forestFront(), 'follow', 18);
-  say('<p>She followed the little star, deep into the winter forest...</p>');
-  after(8000, () => say('<p>where the lake held the moon, and the lights remembered her name.</p>'));
-  after(12000, () => buttons([['Open the castle doors', () => go(3)]]));
+  const star = layer(20, `<g class="float">${glow(850,380,90)}<path d="M850 355 L856 374 L876 380 L856 386 L850 406 L844 386 L824 380 L844 374Z" fill="#fff6d6"/></g>`);
+  shot(forest() + star + walker('--x0:45%;--y0:3%;--h0:58%;--x1:50.3%;--y1:32%;--h1:9%;--wt:17s', 'walking walkp') + forestFront(), 'follow', 20, 2000);
+  after(900, () => say('<p>She followed the little star, deep into the winter forest...</p>'));
+  after(9000, () => say('<p>where the lake held the moon, and the lights remembered her name.</p>'));
+  after(14500, () => buttons([['Open the castle doors', () => go(3)]]));
 },
 function reveal() {
   mode = { snow: 1, magic: 1, fire: 0 };
-  shot(forest(1.05) + layer(20, at(800,895,.62, girlBack())) + forestFront(), 'zoomin', 7);
-  world.querySelector('.girl').classList.remove('walking');
-  say('<p>And the doors began to open...</p>');
-  after(200, () => world.querySelector('.door').parentNode.classList.add('open'));
-  after(1200, () => chime([523,659,784,1047], .2));
-  after(6000, () => cut(() => {
+  const hallCam = () => {
     mode = { snow: 0, magic: 1, fire: 1 };
-    shot(hall() + layer(24, at(840,915,1.2, girlFront(''))), 'push', 12);
-    say('');
-    after(1200, () => world.querySelector('.girl').classList.add('smile'));
-    after(1500, () => { say('<h1>HAPPY BIRTHDAY PRACHI!</h1><h2>25 DECEMBER</h2>'); chime(); buttons([['Reveal Your Surprise', () => go(4)]]); });
-  }));
+    shot(hall(HALL_C()) + girlImg('--ah:' + (small() ? 62 : 70) + '%;--ax:50%'), 'push', 16, 2200);
+    after(1800, () => { say('<h1>HAPPY BIRTHDAY PRACHI!</h1><h2>25 DECEMBER</h2>'); chime(); buttons([['Reveal Your Surprise', () => go(4)]]); });
+  };
+  shot(forest(.7) + walker('--x0:46%;--y0:5%;--h0:34%;--x1:50%;--y1:33%;--h1:9%;--wt:15s', 'walking walkp') + forestFront(), 'zoomin', 26, 2000);
+  after(1000, () => say('<p>And the doors began to open...</p>'));
+  after(4500, () => { world.querySelector('.castle').classList.add('open'); chime([523, 659, 784, 1047], .22); });
+  after(16500, hallCam);
 },
 function room() {
   mode = { snow: 0, magic: 1, fire: 0 };
-  shot(hall() + layer(20, at(800,935,.82, girlFront('smile'))), 'push', 30);
-  say('<p>Your birthday room, Prachi. Touch everything.</p>');
+  shot(hall(HALL_R()) + girlImg('--ah:' + (small() ? 50 : 80) + '%;--ax:' + (small() ? 50 : 22) + '%'), 'push', 30, 1800);
+  after(800, () => say('<p>Your birthday room, Prachi. Touch everything.</p>'));
   ui.innerHTML = `<div class="room">
   <button class="item" id="gift" type="button"><svg viewBox="0 0 100 100"><g class="glow">${glow(50,40,60)}</g><rect x="18" y="48" width="64" height="44" rx="4" fill="#9d86d4"/><rect x="44" y="48" width="12" height="44" fill="#ffd58a"/><g class="lid"><rect x="13" y="36" width="74" height="15" rx="4" fill="#b9a6e8"/><rect x="44" y="36" width="12" height="15" fill="#ffd58a"/><path d="M50 36 q-28 -28 -24 -2 M50 36 q28 -28 24 -2" fill="none" stroke="#ffd58a" stroke-width="5"/></g></svg><span>Open the gift</span></button>
   <div class="item"><svg viewBox="0 0 100 100" id="cake"><ellipse cx="50" cy="92" rx="46" ry="6" fill="#fff"/><rect x="12" y="62" width="76" height="29" rx="5" fill="#f4bfd6"/><rect x="22" y="44" width="56" height="20" rx="4" fill="#fff3fa"/><path d="M12 68 q9 12 19 0 q9 12 19 0 q9 12 19 0 q9 12 19 0" fill="none" stroke="#fff" stroke-width="4"/>
@@ -319,40 +284,34 @@ function room() {
   <button class="item" id="album" type="button"><svg viewBox="0 0 100 100"><rect x="14" y="18" width="58" height="68" rx="4" fill="#e9c27c" transform="rotate(-9 43 52)"/><rect x="28" y="16" width="60" height="72" rx="4" fill="#fff"/><rect x="34" y="22" width="48" height="50" fill="url(#sky)"/><circle cx="68" cy="34" r="6" fill="#fdf8ea"/><path d="M34 72 L52 50 L64 64 L70 58 L82 72Z" fill="#dfe4ff"/></svg><span>Photo album</span></button>
   <button class="item" id="mail" type="button"><svg viewBox="0 0 100 100"><rect x="8" y="30" width="84" height="54" rx="4" fill="#f6e9dc"/><path d="M8 84 L50 54 L92 84" fill="none" stroke="#c9a98c" stroke-width="2"/><path class="flap" d="M8 30 L50 62 L92 30Z" fill="#ead6c4" stroke="#c9a98c" stroke-width="2"/><circle cx="50" cy="60" r="8" fill="#c1557a"/></svg><span>Sealed letter</span></button>
   <button class="item" id="star" type="button"><svg viewBox="0 0 100 100"><g class="tw">${glow(50,52,50)}</g><path d="M50 12 L60 40 L90 41 L66 59 L75 88 L50 70 L25 88 L34 59 L10 41 L40 40Z" fill="#ffe7a8" stroke="#fff" stroke-width="2"/></svg><span>Secret star</span></button></div>`;
-  $('#gift').onclick = e => { const g = e.currentTarget, o = g.classList.toggle('opened'); if (o) { chime(); const r = g.getBoundingClientRect(); burst(r.left + r.width/2, r.top + 30, 110, 5); say('<p>Inside: one whole year of good luck, little joys and brave new beginnings. It is all yours.</p>'); } else { tone(300,.3); say(''); } };
+  $('#gift').onclick = e => { const g = e.currentTarget, o = g.classList.toggle('opened'); if (o) { chime(); const r = g.getBoundingClientRect(), f = film.getBoundingClientRect(); burst(r.left - f.left + r.width/2, r.top - f.top + 30, 110, 5); say('<p>Inside: one whole year of good luck, little joys and brave new beginnings. It is all yours.</p>'); } else { tone(300,.3); say(''); } };
   const candles = [...ui.querySelectorAll('.candle')];
   candles.forEach(c => { const out = () => { if (c.classList.contains('out')) return; c.classList.add('out'); tone(220, .25, .12, 'triangle'); const left = candles.filter(k => !k.classList.contains('out')).length;
       $('#cakeLabel').textContent = left ? `${left} still glowing` : 'Wish made!';
-      if (!left) { chime([523,659,784,1047,1319], .12); say('<p>Make a wish, Prachi. The stars are listening.</p>'); for (let i = 0; i < 4; i++) after(i * 300, () => burst(W * Math.random(), H * .25, 80)); relight(); } };
+      if (!left) { chime([523,659,784,1047,1319], .12); say('<p>Make a wish, Prachi. The stars are listening.</p>'); for (let i = 0; i < 4; i++) after(i * 300, () => burst(W * Math.random(), H * .3, 80)); relight(); } };
     c.onclick = out; c.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); out(); } }; });
-  function relight() { buttons([['Light the candles again', () => { candles.forEach(c => c.classList.remove('out')); $('#cakeLabel').textContent = 'Tap each candle'; say(''); roomButtons(); }], ['Read your letter', () => go(5)]]); }
   const roomButtons = () => buttons([['Continue to your letter', () => go(5)]]);
+  function relight() { buttons([['Light the candles again', () => { candles.forEach(c => c.classList.remove('out')); $('#cakeLabel').textContent = 'Tap each candle'; say(''); roomButtons(); }], ['Read your letter', () => go(5)]]); }
   roomButtons();
   $('#album').onclick = () => { chime([880,1175]); gallery(); };
-  $('#mail').onclick = e => { e.currentTarget.classList.add('opened'); chime([392,523,659]); after(900, () => open(`<div class="paper">${LETTER}</div>`)); };
+  $('#mail').onclick = e => { e.currentTarget.classList.add('opened'); chime([392,523,659]); setTimeout(() => open(`<div class="paper">${LETTER}</div>`), 900); };
   $('#star').onclick = () => { chime([1047,1319,1568,2093]); open(`<div class="paper"><p>A secret, just for you:</p><p>You were born on a day when the whole world lights up. That feels about right. On the days you forget how much you matter, look for the brightest light and remember that someone made a whole little film to remind you.</p></div>`); };
 },
 function letter() {
   mode = { snow: 0, magic: 1, fire: 0 };
-  const lift = innerWidth < 700 ? -270 : 0; // portrait: raise her above the letter
-  shot(layer(4, `<rect x="-100" y="-100" width="1800" height="1100" fill="url(#wall)"/>${windowView(330,100,460,600)}<g id="winsnow">${many(45,()=>`<circle class="float" style="animation-delay:-${rnd(6).toFixed(1)}s" cx="${rnd(770,350)|0}" cy="${rnd(650,200)|0}" r="${rnd(4,2)|0}" fill="#fff" opacity=".85"/>`)}</g>`)
-   + layer(12, `<path d="M-100 760 H1800 V1000 H-100Z" fill="#3b2650"/>${glow(890,520,330)}<g transform="translate(${lift ? 160 : 0} ${lift})"><path d="M300 700 h600 v36 h-600Z" fill="#6d4a80"/><path d="M330 736 h540 v80 h-540Z" fill="#4c315f"/>
-     <g transform="translate(640 890) scale(1.25)"><g class="sit">${girlFront('smile')}</g></g>
-     <path d="M520 760 Q650 720 780 770 Q800 830 760 850 H520 Q490 800 520 760Z" fill="#8a6fae"/><path d="M520 765 Q650 735 778 775" fill="none" stroke="#f4bfd6" stroke-width="7"/></g>`), lift ? 'push' : 'zoomin', 20);
-  // seated: legs are tucked under the blanket
-  world.querySelectorAll('.legA,.legB').forEach(l => l.style.display = 'none');
+  shot(hall(HALL_C()) + girlImg('--ah:' + (small() ? 50 : 76) + '%;--ax:50%', 'sway'), 'push', 30, 1800);
   ui.innerHTML = `<div class="paper letter">${LETTER}</div>`;
-  buttons([['The final scene', () => go(6)]]);
+  after(500, () => buttons([['The final scene', () => go(6)]]));
 },
 function ending() {
   mode = { snow: 1, magic: 0, fire: 1 };
-  shot(layer(4, sky()) + layer(9, hills(690,'#3b3574',110) + town(760,15,'#423a76',.55) + xmas(1100,770,.6) + glow(800,740,520))
-   + layer(18, `<path d="M-100 900 Q300 800 640 760 Q820 730 1000 775 Q1300 850 1800 900 V1000 H-100Z" fill="url(#snow)"/>${at(800,866,.76, `<g id="ender">${girlBack()}</g>`)}`) + layer(26, pine(170,960,1.6) + pine(1450,950,1.4)), 'rise', 18);
-  world.querySelector('.girl').classList.remove('walking');
-  say('<p>One birthday.<br>One beautiful soul.<br>A million magical memories.</p>');
-  after(5500, () => { const e = world.querySelector('#ender'); e.innerHTML = girlFront(''); });
-  after(6500, () => world.querySelector('#ender .girl').classList.add('smile', 'wave'));
-  after(9500, () => { say('<h1>HAPPY BIRTHDAY PRACHI</h1><h2>MERRY CHRISTMAS</h2><p>Made with love, just for you.<br>Bhagyashri</p>'); chime(); buttons([['Replay the movie', () => go(0)], ['Back to the birthday room', () => go(4)]]); });
+  const hill = layer(4, sky()) + layer(9, hills(690,'#3b3574',110) + town(760,15,'#423a76',.55) + xmas(1100,770,.6) + glow(800,740,520))
+   + layer(18, `<path d="M-100 900 Q300 800 640 760 Q820 730 1000 775 Q1300 850 1800 900 V1000 H-100Z" fill="url(#snow)"/>`);
+  const h = small() ? 40 : 46;
+  shot(hill + `<div class="turn" style="--ah:${h}%;--ax:50%;--ab:13%"><div class="tb">${backSVG().replace('class="gback"', 'class="gback still"')}</div>${girlImg('--ah:100%;--ax:50%;--ab:0%', 'tf')}</div>` + layer(26, pine(170,960,1.6) + pine(1450,950,1.4)), 'rise', 20, 2200);
+  after(900, () => say('<p>One birthday.<br>One beautiful soul.<br>A million magical memories.</p>'));
+  after(6500, () => world.querySelector('.turn').classList.add('front'));
+  after(10500, () => { say('<h1>HAPPY BIRTHDAY PRACHI</h1><h2>MERRY CHRISTMAS</h2><p>Made with love, just for you.<br>Bhagyashri</p>'); chime(); buttons([['Replay the movie', () => go(0)], ['Back to the birthday room', () => go(4)]]); });
 }];
 
 const LETTER = ['Dear Prachi,', 'Today is your day, and I hope it brings you a million reasons to smile.', 'May your dreams become reality, may your heart always stay happy, and may your life be filled with beautiful adventures.', 'You deserve all the happiness in this universe.', 'Keep smiling, keep shining and never stop being yourself.', 'Happy Birthday, Prachi!', 'With love ♡<br>Bhagyashri'].map((l, i) => `<p style="animation-delay:${i*.6}s">${l}</p>`).join('');
@@ -385,21 +344,17 @@ function view(i) {
 }
 $('#photoInput').onchange = e => { const f = e.target.files[0]; if (!f) return; album[slot].src = URL.createObjectURL(f); e.target.value = ''; chime(); view(slot); };
 
-/* ---------- navigation ---------- */
+/* ---------- navigation: story moves only through the scene buttons ---------- */
 function go(n) {
-  timers.forEach(clearTimeout); timers = []; shut(); current = n;
-  fade.classList.add('on');
-  timers.push(setTimeout(() => {
-    say(''); ui.innerHTML = ''; actions.innerHTML = ''; sparks = []; seed = 7 + n * 101;
-    scenes[n](); fade.classList.remove('on');
-    $('#btnSkip').hidden = n !== 0;
-    document.querySelectorAll('#chapters button').forEach((b, i) => b.setAttribute('aria-current', i === n));
-  }, 700));
+  timers.forEach(t => clearTimeout(t.id)); timers = []; shut(); current = n;
+  cap.classList.add('hide'); ui.classList.add('hide'); actions.classList.add('hide');
+  after(420, () => {
+    ui.innerHTML = ''; actions.innerHTML = ''; sparks = []; seed = 7 + n * 101; sayTok++; cap.innerHTML = ''; cap.classList.remove('on', 'hide');
+    ui.classList.remove('hide'); actions.classList.remove('hide');
+    scenes[n]();
+  });
 }
-['Opening','The girl','The journey','The reveal','Birthday room','The letter','Finale'].forEach((name, i) => {
-  const b = document.createElement('button'); b.type = 'button'; b.textContent = i + 1; b.title = name; b.setAttribute('aria-label', `Scene ${i+1}: ${name}`); b.onclick = () => go(i); $('#chapters').appendChild(b);
-});
 $('#btnMusic').onclick = () => { userTouchedMusic = true; setMusic(!musicOn); };
-$('#btnSkip').onclick = () => { if (!userTouchedMusic) setMusic(true); go(1); };
+$('#btnSkip').onclick = skip;
 $('#btnReplay').onclick = () => go(0);
 go(0);

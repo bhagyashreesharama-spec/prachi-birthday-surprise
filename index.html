@@ -9,23 +9,22 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<header id="topbar">
+  <span id="brand">The Prachi Story</span>
+  <nav id="controls" aria-label="Movie controls">
+    <button id="btnMusic" type="button" aria-pressed="false">Music: Off</button>
+    <button id="btnSkip" type="button">Skip Intro</button>
+    <button id="btnReplay" type="button">Replay Movie</button>
+  </nav>
+</header>
 <main id="film">
   <div id="world"></div>
   <canvas id="fx" aria-hidden="true"></canvas>
   <div id="vignette"></div>
-  <div class="bar top"></div><div class="bar bottom"></div>
   <div id="caption" aria-live="polite"></div>
   <div id="ui"></div>
-  <div id="actions"></div>
-  <div id="fade"></div>
 </main>
-
-<nav id="controls">
-  <button id="btnMusic" type="button" aria-pressed="false">Music: Off</button>
-  <button id="btnSkip" type="button">Skip Intro</button>
-  <button id="btnReplay" type="button">Replay Movie</button>
-</nav>
-<nav id="chapters" aria-label="Scenes"></nav>
+<footer id="dock"><div id="actions"></div></footer>
 
 <div id="modal" hidden role="dialog" aria-modal="true">
   <button id="modalClose" type="button">Close</button>
